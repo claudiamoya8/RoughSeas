@@ -185,4 +185,4 @@ Until something else is decided, the "For now" column applies.
 |---|---|
 | Does a crash between two merchant ships count as 2 sunk or as 1? | It counts as 2, as in the original idea. It can be changed in `MatchConfig`. |
 | Do we write automated tests for the pure logic (routes, spawning rate, score, high scores)? | Optional: we decide when version 0.1 is finished. |
-| How many hours per week, and which weeks have exams? | Unknown; the schedule has some slack. Adjust it when we know. |
+| How much time do we have? | We stop from 6 to 21 December. From 22 December to 10 January time is short, so we follow the priority order in the [plan](03-plan.md#schedule). |

@@ -23,7 +23,7 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
   - `PirateAgent.OnEpisodeStarted` lets `TrainingArea` reset the episode without the `AI` module knowing `Training`.
 - **Open: an upward dependency to fix before programming `Spawning`.** `SpawnScheduler` and `PirateSpawner` (`Spawning`, level 4) read `MatchConfig` (`Core`, level 5). The likely fix is to move those values to a ScriptableObject in `Spawning`. It is decided in task T05 or T11.
 - **Public repository:** we only use assets whose licence allows them to be redistributed (Kenney, CC0). No Unity Asset Store assets.
-- **Schedule:** re-planned from 5 December, because Phase 0 is not finished yet (see `Docs/03-plan.md`).
+- **Schedule:** no project work from 6 to 21 December. Work starts again on 22 December with the rest of Phase 0, and the versions overlap until deliverable 2. If time runs short, the priority order in `Docs/03-plan.md` applies.
 
 ## 2026-11-18
 

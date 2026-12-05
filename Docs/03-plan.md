@@ -130,15 +130,24 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 | Dates | What | Tasks |
 |---|---|---|
-| 18 Nov – 9 Dec | Phase 0: setup (repository and documentation done; base Unity project, ML-Agents test and contracts still to do) | T01–T05 |
-| 9–19 Dec | Version 0.1 | T06–T14 |
+| 18 Nov – 5 Dec | Phase 0, first part: repository and documentation (done) | T01–T02 |
 | 26 Nov – 5 Dec | **Deliverable 1** (the date moved from 3 to 5 December) | T15–T17 |
-| 16–23 Dec | Version 0.2 | T18–T22 |
-| 20 Dec – 4 Jan | Version 0.3. During the holidays, training can run overnight. | T23–T26 |
-| 28 Dec – 7 Jan | Version 1.0 | T27–T30 |
+| 6–21 Dec | No project work | — |
+| 22–23 Dec | Phase 0, rest: base Unity project, ML-Agents test and contracts | T03–T05 |
+| 24–29 Dec | Version 0.1 | T06–T14 |
+| 28 Dec – 2 Jan | Version 0.2 | T18–T22 |
+| 30 Dec – 6 Jan | Version 0.3. Training can run overnight. | T23–T26 |
+| 2–7 Jan | Version 1.0 | T27–T30 |
 | 8–10 Jan | **Deliverable 2**: fixes only. The zip is ready on Friday 8th or Saturday 9th. | T31 |
 
-If we have exams, we move the dates here in a PR. The deliverable dates do not move.
+The time is short, so the versions overlap: while one of us finishes a version, the other can start the next one in their own modules. If we run out of time, this is the order of priority:
+
+1. Versions 0.1 and 0.2, which cover everything the assignment requires.
+2. The high scores (T27).
+3. The trained pirate (version 0.3), which is the bonus.
+4. The existing assets and sound (T28 and T29).
+
+The deliverable dates do not move. Any other date can move in a PR.
 
 ## Routine
 
