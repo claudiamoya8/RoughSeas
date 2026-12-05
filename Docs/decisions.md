@@ -2,6 +2,29 @@
 
 Log of what we decide, with dates. Whoever implements a decision logs it here in their PR. Newest first; if a decision changes an earlier one, the newest wins.
 
+## 2026-12-05
+
+- **Deliverable 1:** the date moved from 3 to 5 December. It contains the project description and the [class diagram](deliverable-1/class-diagram.drawio), drawn with draw.io in three pages: *Match and UI*, *Ships and spawning* and *Pirate and AI*.
+- **Class diagram notation:**
+  - C# events appear as public attributes with the «event» stereotype;
+  - Unity base classes (`MonoBehaviour`, `ScriptableObject`) and Unity types such as `Transform` or `Vector3` are left out;
+  - static members are underlined and abstract ones are in italics;
+  - a class drawn on another page appears as a grey dashed box with only its name;
+  - yellow notes point out where each design pattern is.
+- **Details settled while drawing the diagram.** The diagram is the reference for signatures; where it differs from `02-technical-design.md`, the diagram wins.
+  - `GameManager` creates its states (composition); each `GameState` receives the `GameManager` in its constructor (aggregation).
+  - `MerchantShip` composes its `RouteView` and `CollisionWarning` and aggregates its `ShipType`; `Setup(type, destination)` applies them.
+  - `IRouteFollower` exposes `GetPosition()`, `GetRouteColor()` and `SetRoute(route)`.
+  - `HighScoreEntry` is a struct for each high score; `HighScoreStorage` has `Load()` and `Save(table)`.
+  - `MatchStats.BuildResult(won)` builds the `MatchResult` with `ScoreCalculator`.
+  - `PirateShip.SetBrain(brain)` receives its `IPirateController`.
+  - `Cannonball.OnResolved` tells the `Cannon` whether it hit; the `Cannon` then raises `OnShotResolved`.
+  - `StateMachinePirateController.FindNearestTarget()` returns a `Transform`, because the states only need to know where the target is.
+  - `PirateAgent.OnEpisodeStarted` lets `TrainingArea` reset the episode without the `AI` module knowing `Training`.
+- **Open: an upward dependency to fix before programming `Spawning`.** `SpawnScheduler` and `PirateSpawner` (`Spawning`, level 4) read `MatchConfig` (`Core`, level 5). The likely fix is to move those values to a ScriptableObject in `Spawning`. It is decided in task T05 or T11.
+- **Public repository:** we only use assets whose licence allows them to be redistributed (Kenney, CC0). No Unity Asset Store assets.
+- **Schedule:** re-planned from 5 December, because Phase 0 is not finished yet (see `Docs/03-plan.md`).
+
 ## 2026-11-18
 
 - **Repository:** [claudiamoya8/RoughSeas](https://github.com/claudiamoya8/RoughSeas), owned by Claudia, with Rodrigo as a collaborator. The documentation goes in through the first PR (task T02) and replaces the initial brief.

@@ -1,6 +1,6 @@
 # Technical design
 
-This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is not a UML diagram: it is the guide we follow when programming.
+This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is the guide we follow when programming. The UML version is the [class diagram](deliverable-1/class-diagram.drawio) from deliverable 1: where a method signature differs between the two, the diagram wins.
 
 - **Everything is in English:** classes, methods, variables, comments, asset and scene names, and the documentation.
 - **It is a proposal:** it can change, but through a PR, logging the change in [decisions.md](decisions.md).
@@ -79,7 +79,7 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `Route` | A plain C# class, not a `MonoBehaviour`. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
-| `IRouteFollower` | Interface for anything that can follow a route: `Position`, `RouteColor` and `SetRoute(Route route)`. Implemented by `MerchantShip`. |
+| `IRouteFollower` | Interface for anything that can follow a route: `GetPosition()`, `GetRouteColor()` (an `IslandColor`) and `SetRoute(Route route)`. Implemented by `MerchantShip`. |
 | `RouteDrawer` | Turns the mouse into routes. It reads the `Draw` and `Point` actions from the Input Actions. On press it selects the ship under the cursor; while dragging, it intersects the camera ray with the water plane and adds a point every so often; on release, it calls `SetRoute`. It only knows `IRouteFollower`, not the ship class. |
 | `RouteView` | Draws what is left of the route with a `LineRenderer`, in the ship's colour. |
 
@@ -129,6 +129,7 @@ Downwards: method calls.   Upwards: events.
 | `MatchResult` | Struct with the result: whether the match was won, deliveries, sinkings, time and score. |
 | `ScoreCalculator` | Static class with the score formula. |
 | `HighScoreTable` | The 5 best scores, sorted. Plain C#. |
+| `HighScoreEntry` | Struct for one high score: score, result, difficulty and date. |
 | `HighScoreStorage` | Saves and loads the high scores as JSON in `Application.persistentDataPath`. |
 | `GameSession` | The game's only Singleton. It keeps the chosen difficulty when going from the menu to the match. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, it creates itself with Easy difficulty. |
 | `MatchConfig` | ScriptableObject with the match numbers and the pirate prefab for each difficulty. |
@@ -153,9 +154,12 @@ Lower modules notify higher ones with C# events (`event Action<…>`), as in uni
 | `ShipFactory` | `OnShipSpawned(MerchantShip ship)` | `MatchStats` | Subscribe to that ship's events |
 | `MerchantShip` | `OnDelivered(MerchantShip ship)` | `MatchStats`, `ShipFactory` | Count a delivery and return the ship to the pool |
 | `MerchantShip` | `OnSunk(MerchantShip ship, SinkCause cause)` | `MatchStats`, `ShipFactory` | Count a sinking and return the ship to the pool |
+| `Cannonball` | `OnResolved(Cannonball ball, bool hit)` | `Cannon` | Know whether the shot hit and return the cannonball to the pool |
 | `Cannon` | `OnShotResolved(bool hit)` | `PirateAgent` | Reward for hitting or missing |
 | `PirateShip` | `OnRammedShip`, `OnHitObstacle` | `PirateAgent` | Rewards for ramming or crashing |
 | `PirateSpawner` | `OnPirateSpawned(PirateShip pirate)` | (in version 1.0, sound or a HUD warning) | Announce the pirate's arrival |
+| `PirateAgent` | `OnEpisodeStarted` | `TrainingArea` | Reset the training area without the `AI` module knowing `Training` |
+| `ShipFactory` | `OnShipSpawned(MerchantShip ship)` | `RandomRouteDriver` (training scene) | Give each new ship a random route |
 | `MatchStats` | `OnChanged(MatchStats stats)` | `HudView` | Update the scoreboard |
 | `MatchStats` | `OnVictory`, `OnDefeat` | `GameManager` | Switch to `GameOverState` |
 | `GameManager` | `OnPaused`, `OnResumed` | `PauseMenuView` | Show or hide the pause screen |
