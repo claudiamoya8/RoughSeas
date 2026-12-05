@@ -42,6 +42,10 @@ Desktop.ini
 /Builds/
 /Deliverables/
 
+# draw.io desktop backup and temporary files
+*.drawio.bkp
+*.drawio.dtmp
+
 # ML-Agents
 /Training/results/
 /Training/.venv/
