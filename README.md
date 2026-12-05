@@ -6,7 +6,7 @@ Guide merchant ships between three islands by drawing their routes with the mous
 
 | | |
 |---|---|
-| Team | Rodrigo Sicilia and Claudia Moya |
+| Team | Rodrigo Alejandro Sicilia Maroto and Claudia Moya Rodríguez |
 | Engine | Unity 6000.6.8f1 (Universal Render Pipeline) |
 | Deliverable 1 | 5 December 2026: project description and UML class diagram |
 | Deliverable 2 | 10 January 2027: playable build, Unity project and ML-Agents training setup |
