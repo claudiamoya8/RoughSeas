@@ -29,7 +29,7 @@ You win by delivering 20 ships and lose when 3 ships sink. At the end you see yo
 | Closed game loop: play, win or lose, play again, with a correct reset | The match is a state machine (playing, paused, game over), and "play again" reloads the scene, so every match starts clean. |
 | An AI that makes decisions to make the player lose | The pirate: first with a finite-state machine, then trained with ML-Agents. |
 | Code quality and complexity, OOP and design patterns (the most important part) | Modular design with State and Observer as the main patterns, plus Strategy, Factory and others where they are useful. All of it is in the [technical design](02-technical-design.md). |
-| UML design of the main systems, detailing the patterns (deliverable 1) | To be done later, based on the technical design. |
+| UML design of the main systems, detailing the patterns (deliverable 1) | The [class diagram](deliverable-1/class-diagram.drawio), drawn with draw.io in three pages, with notes pointing out each pattern. |
 | Builds and runs on PC or Mac without crashes | A Windows build tested on the other person's computer at the end of every version. If it crashes, it is not graded. |
 | Bonus: an AI trained by us with ML-Agents, with the right information about its environment | A pirate trained with ML-Agents that observes ships in relative, normalised coordinates, justified in the technical design. |
 | Art and sound are valued | We use existing free assets, added at the end on top of a game that already works. |
@@ -38,7 +38,7 @@ You win by delivering 20 ships and lose when 3 ships sink. At the end you see yo
 
 | Deliverable | Date | File | Contents |
 |---|---|---|---|
-| 1 | Thursday 3/12/2026 | `1_RodrigoSicilia_ClaudiaMoya_RoughSeas_26_27.zip` | Project description (goal, how it works and overall structure) and UML design of the architecture, detailing the patterns. |
+| 1 | Saturday 5/12/2026 (moved from 3/12) | `1_RodrigoSicilia_ClaudiaMoya_RoughSeas_26_27.zip` | Project description (goal, how it works and overall structure) and UML design of the architecture, detailing the patterns. |
 | 2 | Sunday 10/01/2027 | `2_RodrigoSicilia_ClaudiaMoya_RoughSeas_26_27.zip` | A folder with the game built for PC. Another with the Unity project without `Library`, `Temp`, `UserSettings`, `Logs` or `Obj`. Another with the training `.yaml` (and the training project, if it were a separate one). |
 
 ## Rules
@@ -151,9 +151,7 @@ We do not make our own art.
 
 - **First:** Unity's basic shapes (cubes, cylinders and flat colours), so the game works as soon as possible.
 - **Once it works:** we replace those shapes with existing, free models, textures, sounds and UI.
-- **Sources, in order of preference:**
-  1. Kenney's packs (for example, the *Pirate Kit*), licensed CC0: they can be used without restrictions.
-  2. Free assets from the Unity Asset Store, after checking their licence. If we use any, the repository has to stay private.
+- **Source:** Kenney's packs (for example, the *Pirate Kit*), licensed CC0: they can be used without restrictions. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
 - **Animations:** simple ones, such as ships rocking, sinking or firing. Done in code or with the ones that come with the assets.
 
 ## From simple to complex
@@ -187,5 +185,4 @@ Until something else is decided, the "For now" column applies.
 |---|---|
 | Does a crash between two merchant ships count as 2 sunk or as 1? | It counts as 2, as in the original idea. It can be changed in `MatchConfig`. |
 | Do we write automated tests for the pure logic (routes, spawning rate, score, high scores)? | Optional: we decide when version 0.1 is finished. |
-| When and how do we make the UML for deliverable 1? | Later, based on the technical design. |
-| How many hours per week, and which weeks have exams? | Unknown; the schedule has some slack. Adjust it when we know. |
+| How much time do we have? | We stop from 6 to 21 December. From 22 December to 10 January time is short, so we follow the priority order in the [plan](03-plan.md#schedule). |

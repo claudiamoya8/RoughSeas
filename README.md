@@ -6,9 +6,9 @@ Guide merchant ships between three islands by drawing their routes with the mous
 
 | | |
 |---|---|
-| Team | Rodrigo Sicilia and Claudia Moya |
+| Team | Rodrigo Alejandro Sicilia Maroto and Claudia Moya Rodríguez |
 | Engine | Unity 6000.6.8f1 (Universal Render Pipeline) |
-| Deliverable 1 | 3 December 2026: project description and UML design |
+| Deliverable 1 | 5 December 2026: project description and UML class diagram |
 | Deliverable 2 | 10 January 2027: playable build, Unity project and ML-Agents training setup |
 
 ## How to play
@@ -23,10 +23,11 @@ Guide merchant ships between three islands by drawing their routes with the mous
 
 1. [The game](Docs/01-game.md): game rules and what the assignment asks for.
 2. [Technical design](Docs/02-technical-design.md): modules, classes, events and design patterns.
-3. [Plan](Docs/03-plan.md): who does what, task list and schedule.
-4. [Setup](Docs/04-setup.md): getting each computer ready, step by step.
-5. [GitHub workflow](Docs/05-github-workflow.md): issues, branches, commits, pull requests and reviews.
-6. [Decisions](Docs/decisions.md): log of the decisions we take.
+3. [Class diagram](Docs/deliverable-1/class-diagram.drawio): the UML of the architecture (deliverable 1). Open it with draw.io, for example at app.diagrams.net.
+4. [Plan](Docs/03-plan.md): who does what, task list and schedule.
+5. [Setup](Docs/04-setup.md): getting each computer ready, step by step.
+6. [GitHub workflow](Docs/05-github-workflow.md): issues, branches, commits, pull requests and reviews.
+7. [Decisions](Docs/decisions.md): log of the decisions we take.
 
 ## Design at a glance
 
