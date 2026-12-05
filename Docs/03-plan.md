@@ -14,7 +14,7 @@ Each of us owns some modules of the [technical design](02-technical-design.md). 
 | Scenes | `Sandbox_Rodrigo` | `Game`, `MainMenu`, `Training` and `Sandbox_Claudia` |
 | ML-Agents | The agent, its rewards, the `.yaml` and the training runs | The training scene |
 | Visual assets | Ships, flags, pirate, cannonballs and effects | Islands, water, sky, UI and sound |
-| Deliverable 1 | UML | Project description and building the zip |
+| Deliverable 1 | Reviews the description and uploads the class diagram | Project description, class diagram and building the zip |
 | GitHub | Uploads the documentation in the first PR | Created the repository and owns it |
 
 ### Rules
@@ -56,8 +56,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
-| T01 | Create the `RoughSeas` repository on GitHub, configure it and invite Rodrigo (done; merge settings still to check) | Claudia | — |
-| T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) | Rodrigo | T01 |
+| T01 | Create the `RoughSeas` repository on GitHub, configure it and invite Rodrigo (done) | Claudia | — |
+| T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) (done) | Rodrigo | T01 |
 | T03 | Base Unity project: 6000.6.8f1, Universal 3D template, Pipeline package, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
 | T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.8f1 installed |
 | T05 | Shared contracts, so we can work in parallel: `Common` (enumerations and `IPoolable`), the `GameControls` Input Actions, and the classes with their events and interfaces but no logic yet (`MerchantShip`, `ShipFactory`, `IRouteFollower`, `IPirateController`, `PirateAction`, `ShipType`, `MatchConfig`) | Rodrigo (Claudia reviews) | T03 |
@@ -80,8 +80,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
-| T15 | Project description (goal, how it works and overall structure), based on The game and the Technical design | Claudia | — |
-| T16 | UML of the architecture, detailing the patterns, when we decide to make it | Rodrigo, with Claudia | T05 |
+| T15 | Project description (goal, how it works and overall structure), based on The game and the Technical design (done) | Claudia | — |
+| T16 | UML class diagram of the architecture, detailing the patterns, in `Docs/deliverable-1/` (done) | Claudia (Rodrigo reviews and uploads it) | — |
 | T17 | Review together and build the deliverable 1 zip | Both | T15, T16 |
 
 ### Version 0.2: the pirate with a state machine
@@ -130,11 +130,11 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 | Dates | What | Tasks |
 |---|---|---|
-| 18–22 Nov | Phase 0: setup | T01–T05 |
-| 23 Nov – 4 Dec | Version 0.1 | T06–T14 |
-| 26 Nov – 2 Dec | **Deliverable 1** (uploaded on Wednesday 2nd, one day early) | T15–T17 |
-| 7–18 Dec | Version 0.2 | T18–T22 |
-| 14 Dec – 3 Jan | Version 0.3. During the holidays, training can run overnight. | T23–T26 |
+| 18 Nov – 9 Dec | Phase 0: setup (repository and documentation done; base Unity project, ML-Agents test and contracts still to do) | T01–T05 |
+| 9–19 Dec | Version 0.1 | T06–T14 |
+| 26 Nov – 5 Dec | **Deliverable 1** (the date moved from 3 to 5 December) | T15–T17 |
+| 16–23 Dec | Version 0.2 | T18–T22 |
+| 20 Dec – 4 Jan | Version 0.3. During the holidays, training can run overnight. | T23–T26 |
 | 28 Dec – 7 Jan | Version 1.0 | T27–T30 |
 | 8–10 Jan | **Deliverable 2**: fixes only. The zip is ready on Friday 8th or Saturday 9th. | T31 |
 
