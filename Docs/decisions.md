@@ -13,6 +13,10 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Merged branches stay on GitHub**, so each person's work can still be seen. A merged branch is never used again.
 - **`SpawnConfig`** closes the dependency left open on 5 December. It is a ScriptableObject in `Spawning` with the spawn rate, the pirate arrival and the pirate prefab for each difficulty, which leave `MatchConfig`. It adds `intervalDropPeriod`, because no field said how often the interval drops.
 - **Task T05** also creates the skeletons of `Port`, `PortKind` and `Hazard`, which are Claudia's once it is merged. It no longer includes `ShipFactory` or `MatchConfig`: Claudia programs them in T11 and T12.
+- **`IslandPalette`** (`Common`) is a new ScriptableObject with the material for each island colour. Ships, routes and islands each have their own asset, so no other class needs to know which material goes with each island.
+- **`Ships` physics layer** (number 6): every ship is in it, the pirate included, so ports and the mouse only look for ships.
+- **`Route`** is created with the position of the ship, and its points are added one by one with `AddPoint`. The starting position lets it know when the ship has gone past the first point.
+- **Task T11** depends on T05 instead of T07: the contracts are enough to program the factory. Testing it with the real ships needs T07.
 - **Class diagram:** it stays as it was delivered. For `SpawnConfig` and the story classes, the reference is `Docs/02-technical-design.md`.
 - **Open:** `CollisionWarning` (`Ships`, level 2) reads the warning time from `MatchConfig` (`Core`, level 5), another upward dependency. Rodrigo fixes it in task T10.
 

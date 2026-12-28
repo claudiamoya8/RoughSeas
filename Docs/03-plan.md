@@ -60,7 +60,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) (done) | Rodrigo | T01 |
 | T03 | Base Unity project: 6000.6.7f1, Universal 3D template, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
 | T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.7f1 installed |
-| T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`) and the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) | Rodrigo (Claudia reviews) | T03 |
+| T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`, `IslandPalette`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`) the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) and the `Ships` physics layer | Rodrigo (Claudia reviews) | T03 |
 
 ### Version 0.1: the base game, without the pirate
 
@@ -71,7 +71,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T08 | Milestone B. `Route`, `RouteDrawer` and `RouteView`: draw, smooth and follow the route, erase it as the ship advances and allow redrawing it | Rodrigo | T07 |
 | T09 | Milestone C. Docking at the port of the right colour (`Dock` and `OnDelivered`) | Rodrigo | T06, T07 |
 | T10 | Milestone C. Collisions and sinking (with another merchant ship, obstacles and the reef) and the red warning | Rodrigo | T06, T07 |
-| T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports | Claudia | T07 |
+| T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports | Claudia | T05 |
 | T12 | Milestone E. `MatchConfig`, `GameManager` with its states, `MatchStats`, score, pause with Esc, victory, defeat and play again | Claudia | T11 |
 | T13 | Milestone E. HUD, pause screen and end screen (uGUI) | Claudia | T12 |
 | T14 | Windows build of 0.1, tested on the other person's computer | Both | T08 to T13 |
