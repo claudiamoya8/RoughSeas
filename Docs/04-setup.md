@@ -15,13 +15,13 @@ The commands are for **PowerShell**. To open it: Start menu → type "PowerShell
 
 Both of us, each on our own computer.
 
-### A1. Unity Hub and Unity 6000.6.8f1
+### A1. Unity Hub and Unity 6000.6.7f1
 
-The assignment requires exactly version **6000.6.8f1**, and we both have to use the same one: if one of us opens the project with another version, Unity converts it and the other person will have problems.
+We use version **6000.6.7f1**, the one from class. The assignment says 6000.6.8f1, but the teacher allows this one. We both have to use exactly the same version: if one of us opens the project with another version, Unity converts it and the other person will have problems.
 
 1. If you do not have Unity Hub, download it from unity.com/download and install it.
 2. Open Unity Hub → **Installs** (left column) → **Install Editor**.
-3. Look for **6000.6.8f1** in the list of official versions. If it is not there, find it in the *Unity Download Archive* on Unity's website and click **Install**: it opens in Unity Hub.
+3. Look for **6000.6.7f1** in the list of official versions. If it is not there, find it in the *Unity Download Archive* on Unity's website and click **Install**: it opens in Unity Hub.
 4. No modules need to be ticked: the Windows build support is already included. Click **Install** and wait.
 
 ### A2. Git and Sourcetree
@@ -81,11 +81,11 @@ winget install --id Microsoft.VisualStudioCode -e
 
 ### A6. Smart merge for scenes (recommended)
 
-Unity includes a tool, UnityYAMLMerge, that resolves many scene and prefab conflicts on its own. To make Git use it, run these three commands once Unity 6000.6.8f1 is installed:
+Unity includes a tool, UnityYAMLMerge, that resolves many scene and prefab conflicts on its own. To make Git use it, run these three commands once Unity 6000.6.7f1 is installed:
 
 ```powershell
 git config --global merge.unityyamlmerge.name "Unity SmartMerge"
-git config --global merge.unityyamlmerge.driver "'C:/Program Files/Unity/Hub/Editor/6000.6.8f1/Editor/Data/Tools/UnityYAMLMerge.exe' merge -h -p --force %O %B %A %A"
+git config --global merge.unityyamlmerge.driver "'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/UnityYAMLMerge.exe' merge -h -p --force %O %B %A %A"
 git config --global merge.unityyamlmerge.recursive binary
 ```
 
@@ -100,7 +100,7 @@ unity --version
 unity auth status
 ```
 
-All four must answer without errors, and `unity auth status` must say you are signed in. Unity Hub → **Installs** must list 6000.6.8f1.
+All four must answer without errors, and `unity auth status` must say you are signed in. Unity Hub → **Installs** must list 6000.6.7f1.
 
 ## B. The repository
 
@@ -112,7 +112,7 @@ Only the owner can change them. In **Settings → General**, *Pull Requests* sec
 
 - leave only **Allow squash merging** ticked and, in its drop-down, choose **Default to pull request title**;
 - untick **Allow merge commits** and **Allow rebase merging**;
-- tick **Automatically delete head branches**.
+- leave **Automatically delete head branches** unticked: merged branches stay on GitHub.
 
 Optional: with the **GitHub Student Developer Pack** (education.github.com/pack), Claudia gets GitHub Pro for free and can protect `main` in **Settings → Branches**, so nothing gets in without an approved PR. Without it, we follow the rule ourselves.
 
@@ -134,30 +134,29 @@ Inside the repository folder, create a `CourseMaterial` folder and keep the assi
 
 Rodrigo does it once the documentation PR (task T02) is merged into `main`.
 
-1. On GitHub, create the issue "T03 · Base Unity project" with the task template and assign it to yourself.
-2. Create the branch from an up-to-date `main` (N is the issue number with three digits):
+1. Create the branch from an up-to-date `main`:
 
    ```powershell
    git switch main
    git pull
-   git switch -c feature/00N-base-unity-project
+   git switch -c feature/t03-base-unity-project
    ```
 
-3. In Unity Hub:
-   - **Projects** → **New project** → version 6000.6.8f1 → **Universal 3D** template;
+2. In Unity Hub:
+   - **Projects** → **New project** → version 6000.6.7f1 → **Universal 3D** template;
    - *Project name*: `RoughSeas`;
    - *Location*: the repository folder;
    - untick "Connect to Unity Cloud" and "Use Unity Version Control";
    - **Create project**.
-4. Close Unity and add the Pipeline package, which lets the Unity CLI talk to the open editor. Pin it to the agreed version:
+3. Close Unity and add the Pipeline package, which lets the Unity CLI talk to the open editor. Pin it to the agreed version:
 
    ```powershell
    unity pipeline install --project-path RoughSeas --package-version 1.0.0-pre.1
    ```
 
-5. Open the project again and check in **Edit → Project Settings → Editor** that *Asset Serialization → Mode* is **Force Text** and *Version Control → Mode* is **Visible Meta Files**. These are the defaults.
-6. Create the `Assets/_Project/` folders and the empty scenes from the [technical design](02-technical-design.md), and remove the template's sample content.
-7. Check with `git status` that no generated folders (`Library/`, `Temp/`…) appear. Then commit, push and open the PR as described in the [GitHub workflow](05-github-workflow.md), and tell Claudia.
+4. Open the project again and check in **Edit → Project Settings → Editor** that *Asset Serialization → Mode* is **Force Text** and *Version Control → Mode* is **Visible Meta Files**. These are the defaults.
+5. Create the `Assets/_Project/` folders and the empty scenes from the [technical design](02-technical-design.md), and remove the template's sample content.
+6. Check with `git status` that no generated folders (`Library/`, `Temp/`…) appear. Then commit, push and open the PR as described in the [GitHub workflow](05-github-workflow.md), and tell Claudia.
 
 ## D. Join the Unity project
 
@@ -170,7 +169,7 @@ Claudia does it. While Rodrigo creates the base project, she can work on task T0
    git switch BRANCH_NAME
    ```
 
-2. In Unity Hub → **Projects** → **Add** → **Add project from disk** → choose the `RoughSeas\RoughSeas` folder → open it with 6000.6.8f1. The first time it takes several minutes: Unity generates the `Library` folder, which is not uploaded.
+2. In Unity Hub → **Projects** → **Add** → **Add project from disk** → choose the `RoughSeas\RoughSeas` folder → open it with 6000.6.7f1. The first time it takes several minutes: Unity generates the `Library` folder, which is not uploaded.
 3. Check that the Unity CLI sees the open editor: `unity status --project-path RoughSeas` should list it as `ready`.
 4. Review and approve the PR on GitHub (how, in the [GitHub workflow](05-github-workflow.md#7-review-the-other-persons-pr)).
 
@@ -180,7 +179,7 @@ Claudia does it. While Rodrigo creates the base project, she can work on task T0
 |---|---|
 | `winget` is not recognised | Update "App Installer" from the Microsoft Store, or install the program from its website. |
 | `unity` is not recognised right after installing it | Close and reopen PowerShell. |
-| Unity Hub warns that the project uses another version | Do not open it with another version: install 6000.6.8f1. |
+| Unity Hub warns that the project uses another version | Do not open it with another version: install 6000.6.7f1. |
 | `git push` asks for a username and password | Let the browser open and sign in to GitHub; Git remembers it. |
 | `git push` says *rejected* | Someone pushed changes first: pull them before trying again. |
 | Red errors in the console when opening the project | Wait for Unity to finish importing. If they remain, check the first error in the console. |

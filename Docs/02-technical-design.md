@@ -1,6 +1,6 @@
 # Technical design
 
-This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is the guide we follow when programming. The UML version is the [class diagram](deliverable-1/class-diagram.drawio) from deliverable 1: where a method signature differs between the two, the diagram wins.
+This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is the guide we follow when programming. The UML version is the [class diagram](deliverable-1/class-diagram.drawio) from deliverable 1: where a method signature differs between the two, the diagram wins. The diagram stays as it was delivered, so what came later is only here, and there this document wins: `SpawnConfig`, with the fields it takes from `MatchConfig`, and the story classes.
 
 - **Everything is in English:** classes, methods, variables, comments, asset and scene names, and the documentation.
 - **It is a proposal:** it can change, but through a PR, logging the change in [decisions.md](decisions.md).
@@ -36,7 +36,7 @@ All namespaces start with `RoughSeas.` (for example, `RoughSeas.Ships`). Each mo
 | 3 | `Pirates` | Pirate ship, cannon, cannonballs and the pirate's state machine | `Common`, `World`, `Ships` | Rodrigo |
 | 4 | `AI` | ML-Agents agent that drives the pirate | `Pirates`, `Ships` | Rodrigo |
 | 4 | `Spawning` | Creating ships and the pirate: factory, spawn rate and pools | `Common`, `World`, `Ships`, `Pirates` | Claudia |
-| 5 | `Core` | The match: states, scoreboard, score, high scores and session | `Common`, `Ships`, `Spawning` | Claudia |
+| 5 | `Core` | The match: states, story, scoreboard, score, high scores and session | `Common`, `Ships`, `Pirates`, `Spawning` | Claudia |
 | 6 | `UI` | Menus, HUD and screens | `Core` | Claudia |
 | 6 | `Training` | Pirate training scene | `AI`, `Spawning`, `Ships`, `Routes`, `World` | Claudia |
 
@@ -116,27 +116,31 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `ShipFactory` | Merchant ship factory. `Create(ShipType type, Port departure, IslandColor destination)` takes a ship from the pool, applies its type and destination, places it at the port and raises `OnShipSpawned`. When the ship is delivered or sinks, it returns it to the pool. |
-| `SpawnScheduler` | Decides when and where each ship appears: rate from 8 s down to 3 s, a random free departure port, a random type and a destination different from the departure island. It has `Begin()` and `Stop()`. |
-| `PirateSpawner` | When the time comes (30 s), it creates the pirate from the prefab of the chosen difficulty. It has `Begin(Difficulty difficulty)`, `Stop()` and the `OnPirateSpawned` event. |
+| `SpawnConfig` | ScriptableObject with the spawning numbers: `firstSpawnInterval` (8 s), `intervalDrop` (1 s), `intervalDropPeriod` (how often the interval drops, 30 s), `minSpawnInterval` (3 s), `pirateArrivalTime` (30 s) and `piratePrefabs` (one for each difficulty). It lives here and not in `MatchConfig` so that `Spawning` does not depend on `Core`. |
+| `SpawnScheduler` | Decides when and where each ship appears: the rate from `SpawnConfig` (from 8 s down to 3 s), a random free departure port, a random type and a destination different from the departure island. It has `Begin()` and `Stop()`. |
+| `PirateSpawner` | When the time in `SpawnConfig` comes (30 s), it creates the pirate from the prefab of the chosen difficulty. It has `Begin(Difficulty difficulty)`, `Stop()` and the `OnPirateSpawned` event. |
 
 ### Core
 
 | Class | What it is |
 |---|---|
 | `GameManager` | Runs the match with the State pattern. `ChangeState(...)` changes state, `TogglePause()` pauses or resumes, `Replay()` reloads the scene and `GoToMainMenu()` goes back to the menu. It raises `OnPaused`, `OnResumed` and `OnMatchEnded(MatchResult result)`. |
-| `GameState` | Abstract class for the match states: `PlayingState`, `PausedState` and `GameOverState`. |
+| `GameState` | Abstract class for the match states: `IntroState`, `PlayingState`, `PausedState` and `GameOverState`. |
 | `MatchStats` | The scoreboard: it counts deliveries, sinkings and time by listening to events. It raises `OnChanged`, `OnVictory` and `OnDefeat`. |
 | `MatchResult` | Struct with the result: whether the match was won, deliveries, sinkings, time and score. |
 | `ScoreCalculator` | Static class with the score formula. |
 | `HighScoreTable` | The 5 best scores, sorted. Plain C#. |
 | `HighScoreEntry` | Struct for one high score: score, result, difficulty and date. |
 | `HighScoreStorage` | Saves and loads the high scores as JSON in `Application.persistentDataPath`. |
-| `GameSession` | The game's only Singleton. It keeps the chosen difficulty when going from the menu to the match. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, it creates itself with Easy difficulty. |
-| `MatchConfig` | ScriptableObject with the match numbers and the pirate prefab for each difficulty. |
+| `GameSession` | The game's only Singleton. It keeps the chosen difficulty when going from the menu to the match, and remembers whether the intro has already been shown, so playing again does not repeat it. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, it creates itself with Easy difficulty. |
+| `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, collision warning, score and number of high scores. |
+| `DialogueLine` | Serializable struct with one line of the story: who speaks and what they say. |
+| `Dialogue` | ScriptableObject with a list of `DialogueLine` and the seconds each line stays before moving on by itself (0 means it waits for a click). |
+| `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro, `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. |
 
 ### UI
 
-`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView` and `HighScoresView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic.
+`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`.
 
 ### Training
 
@@ -157,13 +161,16 @@ Lower modules notify higher ones with C# events (`event Action<…>`), as in uni
 | `Cannonball` | `OnResolved(Cannonball ball, bool hit)` | `Cannon` | Know whether the shot hit and return the cannonball to the pool |
 | `Cannon` | `OnShotResolved(bool hit)` | `PirateAgent` | Reward for hitting or missing |
 | `PirateShip` | `OnRammedShip`, `OnHitObstacle` | `PirateAgent` | Rewards for ramming or crashing |
-| `PirateSpawner` | `OnPirateSpawned(PirateShip pirate)` | (in version 1.0, sound or a HUD warning) | Announce the pirate's arrival |
+| `PirateSpawner` | `OnPirateSpawned(PirateShip pirate)` | `StoryDirector` (and, in version 1.0, sound) | Announce the pirate's arrival |
 | `PirateAgent` | `OnEpisodeStarted` | `TrainingArea` | Reset the training area without the `AI` module knowing `Training` |
 | `ShipFactory` | `OnShipSpawned(MerchantShip ship)` | `RandomRouteDriver` (training scene) | Give each new ship a random route |
 | `MatchStats` | `OnChanged(MatchStats stats)` | `HudView` | Update the scoreboard |
 | `MatchStats` | `OnVictory`, `OnDefeat` | `GameManager` | Switch to `GameOverState` |
 | `GameManager` | `OnPaused`, `OnResumed` | `PauseMenuView` | Show or hide the pause screen |
-| `GameManager` | `OnMatchEnded(MatchResult result)` | `EndScreenView` | Show victory or defeat |
+| `GameManager` | `OnMatchEnded(MatchResult result)` | `EndScreenView`, `StoryDirector` | Show victory or defeat, with its closing line |
+| `StoryDirector` | `OnDialogueStarted(Dialogue dialogue)` | `DialogueView` | Show the dialogue panel |
+| `StoryDirector` | `OnLineChanged(DialogueLine line)` | `DialogueView` | Show who speaks and what they say |
+| `StoryDirector` | `OnDialogueFinished` | `IntroState`, `DialogueView` | Start the match after the intro and hide the panel |
 
 Rules for events:
 
@@ -215,13 +222,13 @@ The numbers are the ones from unit 6.3. **State and Observer are the main ones**
 
 | Pattern | Where | What problem it solves |
 |---|---|---|
-| **10. State** | `GameManager` (playing, paused, game over) and the pirate's brain (patrol, chase, attack) | Without it, the match and the pirate would be a tangle of `if`s and booleans (`isPaused`, `isChasing`…). With it, each state is a class, transitions are clear and each state sets up and undoes its own things on entering and leaving. |
+| **10. State** | `GameManager` (intro, playing, paused, game over) and the pirate's brain (patrol, chase, attack) | Without it, the match and the pirate would be a tangle of `if`s and booleans (`isPaused`, `isChasing`…). With it, each state is a class, transitions are clear and each state sets up and undoes its own things on entering and leaving. |
 | **9. Observer / events** | Ships, factory, scoreboard, match and UI (table in section 4) | Ships do not know about the scoreboard or the UI: they just notify. New listeners (sound, statistics) can be added without touching whoever notifies. |
 | **8. Strategy** | `IPirateController`: state machine or ML-Agents agent | Swap the pirate's brain without touching `PirateShip`. The difficulty only decides which brain it gets. |
 | **2. Factory** | `ShipFactory` | Ship creation lives in one place. A new type is a new asset, not a new `if`. |
 | **6. Flyweight** | `ShipType` and `PirateConfig` (ScriptableObjects) | The data shared by a type is stored once and used by all its ships. Each ship only stores its own state: position, route and destination. |
 | **7. Command** | Unity Input Actions (`Draw`, `Point`, `Pause`), as in the class example | The code does not ask about keys or buttons but about actions. Changing the controls does not touch the logic. |
-| **1. Singleton** | Only `GameSession` | One piece of data (the difficulty) has to survive the scene change. We use a single one, because overusing it leads to a *god object*. |
+| **1. Singleton** | Only `GameSession` | The difficulty, and whether the intro has been shown, have to survive the scene change. We use a single one, because overusing it leads to a *god object*. |
 | **Adapter** (mentioned in class) | `PirateAgent` | Adapts the ML-Agents interface to our `IPirateController`. |
 | **Object Pool** (not in the unit) | Ships and cannonballs, with `ObjectPool<T>` | Avoids creating and destroying objects all the time. It complements the factory. |
 | Inheritance | `Ship` → `MerchantShip`, `PirateShip` | The common code is written once. Each subclass only decides where to go and how fast. |
@@ -236,9 +243,12 @@ We follow the structure of the dinosaur example from class: an abstract state cl
 
 | State | On enter | On exit | Goes to |
 |---|---|---|---|
+| `IntroState` | `Time.timeScale = 0` and asks `StoryDirector` to play the intro | Notes in `GameSession` that the intro has been shown | `PlayingState` when the intro ends or is skipped |
 | `PlayingState` | `Time.timeScale = 1`. The first time, starts `SpawnScheduler` and `PirateSpawner`. | — | `PausedState` with Esc or the pause button; `GameOverState` on victory or defeat |
 | `PausedState` | `Time.timeScale = 0` and raises `OnPaused` | `Time.timeScale = 1` and raises `OnResumed` | `PlayingState` with Esc or the button |
 | `GameOverState` | Stops ship spawning and the pirate, calculates the score, saves the high score and raises `OnMatchEnded` | — | Play again reloads the scene; Menu loads `MainMenu` |
+
+The match starts in `IntroState`, or directly in `PlayingState` if the intro has already been shown.
 
 ```csharp
 // Core/GameState.cs
@@ -295,12 +305,12 @@ public abstract class PirateState
 ## 6. A match, step by step
 
 1. In `MainMenu` you choose the difficulty. `GameSession.StartMatch(difficulty)` stores it and loads the `Game` scene.
-2. `GameManager` enters `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`.
+2. `GameManager` enters `IntroState`, which stops time while `StoryDirector` plays the intro. When it ends or the player skips it, `GameManager` switches to `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`. If the intro has already been shown, the match goes straight to `PlayingState`.
 3. `SpawnScheduler` asks `ShipFactory` for ships. The factory raises `OnShipSpawned`, and `MatchStats` subscribes to that ship.
 4. The player draws a route: `RouteDrawer` creates a `Route` and gives it to the ship with `SetRoute`.
 5. The ship enters its port: `Dock()` raises `OnDelivered`. `MatchStats` counts the delivery and notifies the HUD with `OnChanged`, and the factory returns the ship to the pool.
-6. At 30 s, `PirateSpawner` creates the pirate from the prefab for the chosen difficulty. Every step, the pirate asks its brain what to do.
-7. With 20 deliveries or 3 sinkings, `MatchStats` raises `OnVictory` or `OnDefeat`. `GameManager` switches to `GameOverState`, which raises `OnMatchEnded`, and `EndScreenView` shows the result.
+6. At 30 s, `PirateSpawner` creates the pirate from the prefab for the chosen difficulty and raises `OnPirateSpawned`, and `StoryDirector` shows Bruno's warning without stopping the match. Every step, the pirate asks its brain what to do.
+7. With 20 deliveries or 3 sinkings, `MatchStats` raises `OnVictory` or `OnDefeat`. `GameManager` switches to `GameOverState`, which raises `OnMatchEnded`: `EndScreenView` shows the result and `StoryDirector` plays the closing line.
 8. Play again reloads the `Game` scene (with `Time.timeScale` back at 1). Menu loads `MainMenu`.
 
 ## 7. The pirate AI
@@ -315,7 +325,7 @@ This is `StateMachinePirateController` (section 5). It is used:
 
 ### ML-Agents agent (version 0.3)
 
-- **Tools:** the `com.unity.ml-agents` package (4.x) in Unity and, in Python 3.10.12, `mlagents` 1.1.0, installed with uv. Task T04 checks that they work in Unity 6000.6.8f1 and logs the versions in decisions.md.
+- **Tools:** the `com.unity.ml-agents` package (4.x) in Unity and, in Python 3.10.12, `mlagents` 1.1.0, installed with uv. Task T04 checks that they work in Unity 6000.6.7f1 and logs the versions in decisions.md.
 - **Observations:** all normalised between −1 and 1, and relative to the pirate. That way what it learns is valid wherever it is, and also on other maps.
 
   | Observation | Values |
@@ -351,9 +361,11 @@ They are in `Assets/_Project/Data/`.
 
 | Asset | Class | What it stores |
 |---|---|---|
-| `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), spawn rate, pirate arrival, collision warning, score, number of high scores and the pirate prefab for each difficulty |
+| `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), collision warning, score and number of high scores |
+| `SpawnConfig` | `SpawnConfig` | Spawn rate, pirate arrival and the pirate prefab for each difficulty |
 | `ShipType_Slow`, `ShipType_Normal`, `ShipType_Fast` | `ShipType` | Name, speed, turn rate, size and model |
 | `PirateConfig` | `PirateConfig` | Speeds, turn rate, cannon range and reload time, cannonball speed and detection radius |
+| `Dialogue_Intro`, `Dialogue_PirateArrival`, `Dialogue_Victory`, `Dialogue_Defeat` | `Dialogue` | The lines of each conversation and how long they stay |
 
 When there are levels, a `LevelConfig` will be added for each one.
 
@@ -366,11 +378,11 @@ RoughSeas/Assets/
 │   ├── Prefabs/      Ships/ Pirates/ World/ UI/
 │   ├── Scenes/       MainMenu, Game, Training
 │   │   └── Sandbox/  Sandbox_Rodrigo, Sandbox_Claudia
-│   ├── Data/         MatchConfig, ShipType_*, PirateConfig
+│   ├── Data/         MatchConfig, SpawnConfig, ShipType_*, PirateConfig, Dialogue_*
 │   ├── Input/        GameControls (Input Actions)
 │   ├── Materials/
 │   └── AI/Models/    PirateEasy.onnx, PirateHard.onnx
-└── ThirdParty/       downloaded assets (Kenney, Asset Store)
+└── ThirdParty/       downloaded assets (Kenney, CC0)
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.

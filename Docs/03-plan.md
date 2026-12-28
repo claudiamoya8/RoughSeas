@@ -42,13 +42,13 @@ We move forward in versions (the ones in [The game](01-game.md)), and each versi
 | 0.1 | C. Arrive or sink | Deliver ships to their port, or sink them in collisions |
 | 0.1 | D. Ships keep coming | Watch ships appearing more and more often |
 | 0.1 | E. A complete match | Win, lose, see the score and play again |
-| 0.2 | F. The pirate | Have the pirate patrol, chase and fire, and choose the difficulty in the menu |
+| 0.2 | F. The pirate | Have the pirate patrol, chase and fire, choose the difficulty in the menu and follow the story |
 | 0.3 | G. The trained pirate | Play against the trained model on Easy and on Hard |
 | 1.0 | H. Polish | Play with real assets, sound and high scores |
 
 ## Tasks
 
-Each task becomes a GitHub issue using the task template (user story, acceptance criteria and *Definition of Done*). The issue title starts with the task code, for example "T08 · Route drawing". The branch uses the number GitHub gives the issue, not the task code.
+Each task is one branch and one PR. The branch name carries the task code, for example `feature/t08-route-drawing`, and the PR description starts with the user story and its acceptance criteria. GitHub issues are optional: we open one only when it helps, for example for a bug to fix later, a request for the other person's module or a task that needs splitting.
 
 The tasks at the top unblock the ones below: do not start a task until the tasks it depends on are merged.
 
@@ -58,9 +58,9 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T01 | Create the `RoughSeas` repository on GitHub, configure it and invite Rodrigo (done) | Claudia | — |
 | T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) (done) | Rodrigo | T01 |
-| T03 | Base Unity project: 6000.6.8f1, Universal 3D template, Pipeline package, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
-| T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.8f1 installed |
-| T05 | Shared contracts, so we can work in parallel: `Common` (enumerations and `IPoolable`), the `GameControls` Input Actions, and the classes with their events and interfaces but no logic yet (`MerchantShip`, `ShipFactory`, `IRouteFollower`, `IPirateController`, `PirateAction`, `ShipType`, `MatchConfig`) | Rodrigo (Claudia reviews) | T03 |
+| T03 | Base Unity project: 6000.6.7f1, Universal 3D template, Pipeline package, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
+| T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.7f1 installed |
+| T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`) and the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) | Rodrigo (Claudia reviews) | T03 |
 
 ### Version 0.1: the base game, without the pirate
 
@@ -71,8 +71,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T08 | Milestone B. `Route`, `RouteDrawer` and `RouteView`: draw, smooth and follow the route, erase it as the ship advances and allow redrawing it | Rodrigo | T07 |
 | T09 | Milestone C. Docking at the port of the right colour (`Dock` and `OnDelivered`) | Rodrigo | T06, T07 |
 | T10 | Milestone C. Collisions and sinking (with another merchant ship, obstacles and the reef) and the red warning | Rodrigo | T06, T07 |
-| T11 | Milestone D. `ObjectPool<T>`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports | Claudia | T07 |
-| T12 | Milestone E. `GameManager` with its states, `MatchStats`, score, pause with Esc, victory, defeat and play again | Claudia | T11 |
+| T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports | Claudia | T07 |
+| T12 | Milestone E. `MatchConfig`, `GameManager` with its states, `MatchStats`, score, pause with Esc, victory, defeat and play again | Claudia | T11 |
 | T13 | Milestone E. HUD, pause screen and end screen (uGUI) | Claudia | T12 |
 | T14 | Windows build of 0.1, tested on the other person's computer | Both | T08 to T13 |
 
@@ -82,7 +82,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T15 | Project description (goal, how it works and overall structure), based on The game and the Technical design (done) | Claudia | — |
 | T16 | UML class diagram of the architecture, detailing the patterns, in `Docs/deliverable-1/` (done) | Claudia (Rodrigo reviews and uploads it) | — |
-| T17 | Review together and build the deliverable 1 zip | Both | T15, T16 |
+| T17 | Review together and build the deliverable 1 zip (done) | Both | T15, T16 |
 
 ### Version 0.2: the pirate with a state machine
 
@@ -92,7 +92,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T19 | Milestone F. `Cannon` and `Cannonball` with a pool: predictive aiming, short range and reload | Rodrigo | T11, T18 |
 | T20 | Milestone F. `StateMachinePirateController`: patrol, chase and attack | Rodrigo | T19 |
 | T21 | Milestone F. `PirateSpawner` (at 30 s and depending on the difficulty), `GameSession` and a simple main menu with Easy and Hard | Claudia | T12, T18 |
-| T22 | Build of 0.2, tested on the other person's computer | Both | T20, T21 |
+| T35 | Milestone F. Story: `DialogueLine`, `Dialogue`, `StoryDirector` and `IntroState` in `Core`, `DialogueView` in `UI`, and the dialogue assets (intro, pirate arrival, victory and defeat) | Claudia | T12, T21 |
+| T22 | Build of 0.2, tested on the other person's computer | Both | T20, T21, T35 |
 
 ### Version 0.3: the trained pirate
 
@@ -128,30 +129,33 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 ## Schedule
 
-| Dates | What | Tasks |
+| Finished by | What | Tasks |
 |---|---|---|
-| 18 Nov – 5 Dec | Phase 0, first part: repository and documentation (done) | T01–T02 |
-| 26 Nov – 5 Dec | **Deliverable 1** (the date moved from 3 to 5 December) | T15–T17 |
-| 6–21 Dec | No project work | — |
-| 22–23 Dec | Phase 0, rest: base Unity project, ML-Agents test and contracts | T03–T05 |
-| 24–29 Dec | Version 0.1 | T06–T14 |
-| 28 Dec – 2 Jan | Version 0.2 | T18–T22 |
-| 30 Dec – 6 Jan | Version 0.3. Training can run overnight. | T23–T26 |
-| 2–7 Jan | Version 1.0 | T27–T30 |
-| 8–10 Jan | **Deliverable 2**: fixes only. The zip is ready on Friday 8th or Saturday 9th. | T31 |
+| 5 Dec | Repository, documentation and **Deliverable 1** (done) | T01, T02, T15–T17 |
+| 29 Dec | Phase 0: base Unity project, ML-Agents test and contracts | T03–T05 |
+| 2 Jan | Version 0.1 | T06–T14 |
+| 4 Jan | Version 0.2, with the story | T18–T22, T35 |
+| 7 Jan | Version 0.3. Training can run overnight. | T23–T26 |
+| 8 Jan | Version 1.0 | T27–T30 |
+| 10 Jan | **Deliverable 2**: fixes only | T31 |
+
+These are the latest dates, not the planned ones: each task starts as soon as the tasks it depends on are merged.
+
+**Training stops on the night of 7 January.** If the model does not play better than the state machine by then, we deliver the state machine (plan B).
 
 The time is short, so the versions overlap: while one of us finishes a version, the other can start the next one in their own modules. If we run out of time, this is the order of priority:
 
-1. Versions 0.1 and 0.2, which cover everything the assignment requires.
-2. The high scores (T27).
-3. The trained pirate (version 0.3), which is the bonus.
-4. The existing assets and sound (T28 and T29).
+1. Version 0.1, and version 0.2 without the story. They cover everything the assignment requires.
+2. The story (T35), which takes little work.
+3. The high scores (T27).
+4. The trained pirate (version 0.3), which is the bonus.
+5. The existing assets and sound (T28 and T29).
 
 The deliverable dates do not move. Any other date can move in a PR.
 
 ## Routine
 
-- **Every task:** create its issue, work on its branch, test it by playing, read your own PR until you understand it and tell the other person so they can review it.
+- **Every task:** create its branch, work on it, test it by playing, read your own PR until you understand it and tell the other person so they can review it.
 - **Reviews:** try to review the other person's PR within a day, so you do not block them.
 - **Twice a week** (for example, Monday and Thursday): 15 minutes together to pick the next tasks and settle design questions.
 - **At the end of each version:** a build, tested on the other person's computer.

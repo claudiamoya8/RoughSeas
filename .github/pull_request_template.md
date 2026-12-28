@@ -1,3 +1,11 @@
+## User story
+
+As a player, I want … so that …
+
+## Acceptance criteria
+
+- Given …, when …, then …
+
 ## What changes
 
 <!-- Two or three sentences: what this PR does and why. -->
@@ -16,4 +24,4 @@
 
 <!-- If something new was decided, summarise it here and log it in Docs/decisions.md. Otherwise, delete this section. -->
 
-Closes #
+<!-- Only if the task has an issue, write "Closes #" and its number here, outside this comment. -->
