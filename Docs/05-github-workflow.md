@@ -5,15 +5,12 @@ We work as in the pair Git exercise from class: every change goes on its own bra
 ## The idea
 
 ```
-issue #12 → branch feature/012-route-drawing → commits → push → PR → review by the other person → Squash and merge → main
+task T08 → branch feature/t08-route-drawing → commits → push → PR → review by the other person → Squash and merge → main
 ```
 
-- **Issue:** the assignment of one of the tasks in the [Plan](03-plan.md). It uses the task card from class:
-  - the user story;
-  - the acceptance criteria (given, when, then);
-  - the *Definition of Done*;
-  - who does it, which modules and scenes it touches and what it depends on.
-- **Branch:** a working copy for that task. `main` always works; branches can be half-done.
+- **Task:** one of the tasks in the [Plan](03-plan.md), with its code, its owner and what it depends on. Its user story and acceptance criteria (given, when, then) go at the top of the PR description.
+- **Issue (optional):** a note on GitHub, opened only when it helps: a bug to fix later, a request for the other person's module or a task that needs splitting. It uses the task card from class.
+- **Branch:** a working copy for one task. `main` always works; branches can be half-done.
 - **Commit:** a snapshot of the changes, with a message saying what was done.
 - **Push:** upload the branch to GitHub.
 - **Pull request:** the proposal to merge the branch into `main`. This is where the other person reviews.
@@ -21,11 +18,13 @@ issue #12 → branch feature/012-route-drawing → commits → push → PR → r
 
 ## A task from start to finish
 
-Example: Rodrigo works on task T08, "Route drawing", which is issue #12 on GitHub.
+Example: Rodrigo works on task T08, "Route drawing".
 
-### 1. Create the issue
+### 1. Check the task
 
-On GitHub → **Issues** → **New issue** → **Task** template. The title starts with the task code ("T08 · Route drawing"). Fill in the card and assign it to whoever will do it (*Assignees*).
+Read it in the [Plan](03-plan.md) and check that the tasks it depends on are already in `main`. Think of its user story and acceptance criteria now: they say when it is done, and they go in the PR.
+
+If an issue helps, create it on GitHub → **Issues** → **New issue** → **Task** template. The title starts with the task code ("T08 · Route drawing"). Fill in the card and assign it to whoever will do it (*Assignees*).
 
 ### 2. Create the branch
 
@@ -34,7 +33,7 @@ From an up-to-date `main`:
 ```powershell
 git switch main
 git pull
-git switch -c feature/012-route-drawing
+git switch -c feature/t08-route-drawing
 ```
 
 In Sourcetree: **Pull** on `main`, then **Branch** → new branch name.
@@ -50,7 +49,7 @@ Make one to four commits, each with a group of changes that compiles on its own:
 ```powershell
 git add RoughSeas/Assets/_Project/Scripts/Routes
 git commit -m "Add route drawing with LineRenderer"
-git push -u origin feature/012-route-drawing
+git push -u origin feature/t08-route-drawing
 ```
 
 In Sourcetree it is the same with buttons: tick the files, write the message, **Commit**, then **Push**.
@@ -60,8 +59,9 @@ In Sourcetree it is the same with buttons: tick the files, write the message, **
 On the repository page a **Compare & pull request** button appears; if not, go to **Pull requests** → **New pull request** and choose your branch. Check that it goes from your branch to `main`. Fill in the template:
 
 - title: same as the main commit;
+- the user story and its acceptance criteria;
 - what changes, how to test it and which scenes and prefabs it touches;
-- `Closes #12`, so the issue closes when it is merged.
+- only if the task has an issue, `Closes #` and its number, so the issue closes when the PR is merged.
 
 Add the other person under **Reviewers** and click **Create pull request**.
 
@@ -77,7 +77,7 @@ Claudia gets a notification from GitHub. On her computer:
 
    ```powershell
    git fetch origin
-   git switch feature/012-route-drawing
+   git switch feature/t08-route-drawing
    ```
 
 2. She reads the changes in the **Files changed** tab. She can comment on a specific line: hovering over the line number shows a **+**.
@@ -103,7 +103,7 @@ Rodrigo makes the requested changes in a new commit whose message says what chan
 
 ### 9. Merge
 
-Once approved, whoever opened the PR clicks **Squash and merge** at the bottom of the PR page, checks that the commit title is the PR title and clicks **Confirm squash and merge**. GitHub deletes the branch.
+Once approved, whoever opened the PR clicks **Squash and merge** at the bottom of the PR page, checks that the commit title is the PR title and clicks **Confirm squash and merge**. Do not click **Delete branch**: merged branches stay on GitHub, so each person's work can still be seen. A merged branch is never used again, because after *Squash and merge* its commits are not in `main`: the next task starts from a new branch.
 
 ### 10. Stay up to date
 
@@ -134,23 +134,23 @@ If `main` brings scene or package changes, wait for Unity to finish importing.
 
 | Type | Name | Example |
 |---|---|---|
-| Feature | `feature/NNN-short-name` | `feature/012-route-drawing` |
-| Fix | `fix/NNN-short-name` | `fix/027-double-sinking` |
-| Documentation | `docs/NNN-short-name` | `docs/015-uml-deliverable` |
+| Task from the plan | `feature/tNN-short-name` | `feature/t08-route-drawing` |
+| Fix | `fix/short-name` | `fix/double-sinking` |
+| Documentation | `docs/short-name` | `docs/uml-deliverable` |
 
-NNN is the GitHub issue number with three digits. Branches always start from an up-to-date `main`, never from another branch.
+tNN is the task code from the [Plan](03-plan.md). Branches always start from an up-to-date `main`, never from another branch.
 
 ## Unity and Git
 
 - **Never uploaded:** `Library`, `Temp`, `Logs`, `UserSettings`, `obj`, builds and `CourseMaterial`. The `.gitignore` takes care of it. If Sourcetree or `git status` shows hundreds of strange files, stop and check before committing.
 - **Every file in `Assets` has its `.meta`**, and they are uploaded together. Move or rename assets only from Unity, never from Windows Explorer.
-- **Do not open the project with any Unity version** other than 6000.6.8f1.
+- **Do not open the project with any Unity version** other than 6000.6.7f1.
 
 ### Scenes and prefabs
 
 Unity scenes merge badly when two people change them at the same time. So:
 
-1. Each scene has an owner ([Plan](03-plan.md)), and each issue says which scenes it touches.
+1. Each scene has an owner ([Plan](03-plan.md)), and each PR says which scenes it touches.
 2. **Only one open PR at a time per scene.** If you need to change a scene that the other person has in an open PR, wait for it to be merged or talk about it.
 3. As much as possible goes into **prefabs**: each of us works on our own, and the scene only places them.
 4. For testing, each of us has a scene in `Scenes/Sandbox/` (`Sandbox_Rodrigo` and `Sandbox_Claudia`).
@@ -177,7 +177,7 @@ A conflict happens when we both changed the same thing. It is not serious:
 | `Library` or similar folders were uploaded | Remove them from the repository in a PR and check the `.gitignore`. |
 | Unity shows red errors after updating | Wait for it to finish importing. If they remain, read the first error in the console. |
 | The push says *rejected* | Someone pushed first: run `git pull` on your branch and try again. |
-| The other person is slow to review | Remind them. Meanwhile you can start another issue from `main` (not from the pending branch). |
+| The other person is slow to review | Remind them. Meanwhile you can start another task from `main` (not from the pending branch). |
 
 ## Cheat sheet
 
@@ -185,7 +185,7 @@ A conflict happens when we both changed the same thing. It is not serious:
 |---|---|
 | `git status` | What changed and which branch you are on |
 | `git switch main`, then `git pull` | Go to `main` and get the latest changes |
-| `git switch -c feature/012-route-drawing` | Create a task branch and switch to it |
+| `git switch -c feature/t08-route-drawing` | Create a task branch and switch to it |
 | `git switch BRANCH_NAME` | Switch to an existing branch |
 | `git add FILES`, then `git commit -m "Message"` | Commit those files |
 | `git push -u origin BRANCH_NAME` | Upload a branch to GitHub for the first time (afterwards, `git push` is enough) |

@@ -13,6 +13,8 @@ Inspiration: route-drawing games such as *Harbor Master* or *Flight Control*. Wh
 
 ## What a match looks like
 
+Before your first match, a short conversation tells you who you are and why the ships need you (see [Story](#story)).
+
 The sea starts empty. After a few seconds the first ship leaves a departure port, flying the flag colour of the island it is heading to. You click on it and, without releasing the button, drag: you are drawing its route on the water. When you release, the ship follows the route to its port and disappears. That is one ship delivered.
 
 More and more ships appear, closer and closer together, some slow and some fast. Their routes start to cross, especially in the straits, and you have to work out when each ship will pass. There is no stop button: if a ship needs to wait, you draw it a detour.
@@ -21,18 +23,54 @@ After 30 seconds the pirate arrives. It looks for ships to sink with its cannon 
 
 You win by delivering 20 ships and lose when 3 ships sink. At the end you see your score and can play again or go back to the menu.
 
+## Story
+
+A storm has cut the three islands off, and none of them can get through the winter alone. You play as **Nora**, the new harbour pilot, who guides the ships between the islands. **Bruno**, the harbour master, explains the job. The pirate is **Captain Morrow**, who had that job before her.
+
+The story explains why there are three islands, why the ships need routes and who the pirate is. It does not add any rules to the match.
+
+**Intro**, before the first match. The match waits until it ends. Each line advances with a click, and the whole conversation can be skipped. Playing again does not repeat it.
+
+| Speaker | Line |
+|---|---|
+| Bruno | So you are the new harbour pilot. You picked a rough week to start. |
+| Nora | How rough? |
+| Bruno | The storm cut the islands off. Red has the medicine, Blue has the grain and Yellow has the coal. None of them will get through the winter alone. |
+| Nora | Then the ships have to sail. |
+| Bruno | Their captains do not know these straits. Draw them a route and they will follow it. Every ship flies the colour of the island that is waiting for it. |
+| Nora | What happened to the pilot before me? |
+| Bruno | Captain Morrow. He stopped guiding ships and started sinking them. If you see a black sail, keep everyone away from it. |
+
+**Pirate arrival**, when the pirate appears. The match does not stop, the mouse keeps working and the line goes away by itself after a few seconds.
+
+| Speaker | Line |
+|---|---|
+| Bruno | Black sail on the horizon. It is Morrow. Keep the ships away from his cannon! |
+
+**End of the match**, on the end screen.
+
+| Result | Speaker | Line |
+|---|---|---|
+| Victory | Bruno | That was the last cargo we needed. The islands will see the spring. |
+| Defeat | Morrow | Now you know why I stopped guiding them. |
+
+The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tuned in `MatchConfig`, and the HUD shows them.
+
 ## What the assignment asks for
 
 | Requirement | How we meet it |
 |---|---|
-| Unity 6000.6.8f1 | We both use that exact version. |
-| Closed game loop: play, win or lose, play again, with a correct reset | The match is a state machine (playing, paused, game over), and "play again" reloads the scene, so every match starts clean. |
+| Unity 6000.6.8f1 | We both use 6000.6.7f1, the version from class, which the teacher allows. |
+| A main menu | Play (choosing Easy or Hard), High scores and Quit. |
+| Closed game loop: play, win or lose, play again, with a correct reset | The match is a state machine (intro, playing, paused, game over), and "play again" reloads the scene, so every match starts clean. |
+| A score system | Points per ship delivered, a time bonus for winning and a table with the 5 best scores. |
 | An AI that makes decisions to make the player lose | The pirate: first with a finite-state machine, then trained with ML-Agents. |
 | Code quality and complexity, OOP and design patterns (the most important part) | Modular design with State and Observer as the main patterns, plus Strategy, Factory and others where they are useful. All of it is in the [technical design](02-technical-design.md). |
 | UML design of the main systems, detailing the patterns (deliverable 1) | The [class diagram](deliverable-1/class-diagram.drawio), drawn with draw.io in three pages, with notes pointing out each pattern. |
 | Builds and runs on PC or Mac without crashes | A Windows build tested on the other person's computer at the end of every version. If it crashes, it is not graded. |
 | Bonus: an AI trained by us with ML-Agents, with the right information about its environment | A pirate trained with ML-Agents that observes ships in relative, normalised coordinates, justified in the technical design. |
 | Art and sound are valued | We use existing free assets, added at the end on top of a game that already works. |
+| A story is valued, although the assignment does not require it | A short intro, a warning when the pirate arrives and a closing line, described in [Story](#story). |
 
 ## Deliverables
 
@@ -116,6 +154,7 @@ The technical details are in the [technical design](02-technical-design.md).
 ### The match
 
 - **Main menu:** Play (choosing Easy or Hard), High scores and Quit.
+- **Story:** an intro before the first match, a warning when the pirate arrives and a closing line on the end screen. The texts are in [Story](#story).
 - **Controls:** left-click and drag to draw routes; Esc to pause.
 - **On screen:** ships delivered (x/20), ships sunk (x/3), time and a pause button.
 - **Ship spawning:** at first, one every 8 s. Every 30 s the interval drops by 1 s, down to a minimum of 3 s. The departure port and the ship type are chosen at random. If the chosen port is blocked, the ship waits until it is clear.
@@ -137,8 +176,8 @@ All numbers are **starting values** that we will tune by playing. They are not w
 |---|---|---|
 | Ships to deliver to win | 20 | `MatchConfig` |
 | Ships sunk to lose | 3 | `MatchConfig` |
-| Spawn interval | starts at 8 s, drops 1 s every 30 s, minimum 3 s | `MatchConfig` |
-| Pirate arrival | at 30 s | `MatchConfig` |
+| Spawn interval | starts at 8 s, drops 1 s every 30 s, minimum 3 s | `SpawnConfig` |
+| Pirate arrival | at 30 s | `SpawnConfig` |
 | Collision warning | 1.5 s before | `MatchConfig` |
 | Score | 100 per delivery; bonus of 5 per second under 360 s | `MatchConfig` |
 | High scores kept | 5 | `MatchConfig` |
@@ -161,7 +200,7 @@ We start with something very simple and add difficulty step by step, both to the
 | Version | What it adds | Look |
 |---|---|---|
 | 0.1 | Map, ships, routes, collisions, deliveries, ship spawning, score, victory, defeat and play again. No pirate. | Basic shapes |
-| 0.2 | Pirate with a state machine, cannon and cannonballs. Main menu with difficulty, and pause. | Basic shapes |
+| 0.2 | Pirate with a state machine, cannon and cannonballs. Main menu with difficulty, pause and the story. | Basic shapes |
 | 0.3 | Pirate trained with ML-Agents, with Easy and Hard. | Basic shapes |
 | 1.0 | High scores, existing assets, sound and simple animations. This is the version we deliver. | Existing assets |
 | Later | Levels, if there is time. | Existing assets |
@@ -185,4 +224,4 @@ Until something else is decided, the "For now" column applies.
 |---|---|
 | Does a crash between two merchant ships count as 2 sunk or as 1? | It counts as 2, as in the original idea. It can be changed in `MatchConfig`. |
 | Do we write automated tests for the pure logic (routes, spawning rate, score, high scores)? | Optional: we decide when version 0.1 is finished. |
-| How much time do we have? | We stop from 6 to 21 December. From 22 December to 10 January time is short, so we follow the priority order in the [plan](03-plan.md#schedule). |
+| How much time do we have? | Until 10 January. The [plan](03-plan.md#schedule) has the latest date for each version and the priority order if time runs short. |

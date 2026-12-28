@@ -7,7 +7,7 @@ Guide merchant ships between three islands by drawing their routes with the mous
 | | |
 |---|---|
 | Team | Rodrigo Alejandro Sicilia Maroto and Claudia Moya Rodríguez |
-| Engine | Unity 6000.6.8f1 (Universal Render Pipeline) |
+| Engine | Unity 6000.6.7f1 (Universal Render Pipeline) |
 | Deliverable 1 | 5 December 2026: project description and UML class diagram |
 | Deliverable 2 | 10 January 2027: playable build, Unity project and ML-Agents training setup |
 
@@ -26,7 +26,7 @@ Guide merchant ships between three islands by drawing their routes with the mous
 3. [Class diagram](Docs/deliverable-1/class-diagram.drawio): the UML of the architecture (deliverable 1). Open it with draw.io, for example at app.diagrams.net.
 4. [Plan](Docs/03-plan.md): who does what, task list and schedule.
 5. [Setup](Docs/04-setup.md): getting each computer ready, step by step.
-6. [GitHub workflow](Docs/05-github-workflow.md): issues, branches, commits, pull requests and reviews.
+6. [GitHub workflow](Docs/05-github-workflow.md): branches, commits, pull requests, reviews and optional issues.
 7. [Decisions](Docs/decisions.md): log of the decisions we take.
 
 ## Design at a glance
@@ -49,4 +49,4 @@ Guide merchant ships between three islands by drawing their routes with the mous
 
 ## Workflow
 
-Every change goes through an issue, a branch and a pull request reviewed by the other team member, then is merged with *Squash and merge*. Everything in the repository (code, documentation, commits, branches and pull requests) is in English.
+Every change goes through a branch and a pull request reviewed by the other team member, then is merged with *Squash and merge*. Issues are optional. Everything in the repository (code, documentation, commits, branches and pull requests) is in English.
