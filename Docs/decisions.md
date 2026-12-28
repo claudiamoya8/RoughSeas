@@ -8,6 +8,7 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Schedule:** the dates in `Docs/03-plan.md` are now the latest ones for each version, not the planned ones. Each task starts as soon as the tasks it depends on are merged. The priority order now includes the story.
 - **Training deadline:** the night of 7 January. If the model does not play better than the state machine by then, we deliver the state machine.
 - **Unity:** 6000.6.7f1 instead of 6000.6.8f1. It is the version used in class, and the teacher allows it.
+- **Pipeline package:** the project does not include `com.unity.pipeline`. Whoever uses it adds it on their own computer and removes it before committing. This changes the entry of 11 November.
 - **Issues are optional:** we open one only when it helps. Branches carry the task code (`feature/t08-route-drawing`), and the user story and acceptance criteria go in the PR description.
 - **Merged branches stay on GitHub**, so each person's work can still be seen. A merged branch is never used again.
 - **`SpawnConfig`** closes the dependency left open on 5 December. It is a ScriptableObject in `Spawning` with the spawn rate, the pirate arrival and the pirate prefab for each difficulty, which leave `MatchConfig`. It adds `intervalDropPeriod`, because no field said how often the interval drops.

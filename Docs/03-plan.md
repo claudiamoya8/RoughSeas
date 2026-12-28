@@ -58,7 +58,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T01 | Create the `RoughSeas` repository on GitHub, configure it and invite Rodrigo (done) | Claudia | — |
 | T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) (done) | Rodrigo | T01 |
-| T03 | Base Unity project: 6000.6.7f1, Universal 3D template, Pipeline package, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
+| T03 | Base Unity project: 6000.6.7f1, Universal 3D template, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
 | T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.7f1 installed |
 | T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`) and the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) | Rodrigo (Claudia reviews) | T03 |
 
@@ -111,7 +111,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T27 | Milestone H. High scores: `HighScoreTable`, `HighScoreStorage` and their screen | Claudia | T12 |
 | T28 | Milestone H. Existing assets for ships, flags, pirate, cannonballs and effects | Rodrigo | T10, T20 |
 | T29 | Milestone H. Existing assets for islands, water, sky and UI, and sound | Claudia | T13 |
-| T30 | Final build tested on both computers, and remove the Pipeline package from the project | Both | Everything above |
+| T30 | Final build tested on both computers | Both | Everything above |
 
 ### Deliverable 2
 

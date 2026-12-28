@@ -118,6 +118,8 @@ Optional: with the **GitHub Student Developer Pack** (education.github.com/pack)
 
 ### B2. Clone it (each of us, once)
 
+Choose a folder with a short path, close to `C:\`. The files of Unity's packages add up to 193 characters to it, and Windows fails when a full path is longer than 259.
+
 In Sourcetree, **Clone** with the repository URL; or in PowerShell, from the folder where you want it:
 
 ```powershell
@@ -148,15 +150,9 @@ Rodrigo does it once the documentation PR (task T02) is merged into `main`.
    - *Location*: the repository folder;
    - untick "Connect to Unity Cloud" and "Use Unity Version Control";
    - **Create project**.
-3. Close Unity and add the Pipeline package, which lets the Unity CLI talk to the open editor. Pin it to the agreed version:
-
-   ```powershell
-   unity pipeline install --project-path RoughSeas --package-version 1.0.0-pre.1
-   ```
-
-4. Open the project again and check in **Edit → Project Settings → Editor** that *Asset Serialization → Mode* is **Force Text** and *Version Control → Mode* is **Visible Meta Files**. These are the defaults.
-5. Create the `Assets/_Project/` folders and the empty scenes from the [technical design](02-technical-design.md), and remove the template's sample content.
-6. Check with `git status` that no generated folders (`Library/`, `Temp/`…) appear. Then commit, push and open the PR as described in the [GitHub workflow](05-github-workflow.md), and tell Claudia.
+3. Check in **Edit → Project Settings → Editor** that *Asset Serialization → Mode* is **Force Text** and *Version Control → Mode* is **Visible Meta Files**. These are the defaults.
+4. Create the `Assets/_Project/` folders and the empty scenes from the [technical design](02-technical-design.md), and remove the template's sample content.
+5. Check with `git status` that no generated folders (`Library/`, `Temp/`…) appear. Then commit, push and open the PR as described in the [GitHub workflow](05-github-workflow.md), and tell Claudia.
 
 ## D. Join the Unity project
 
@@ -170,8 +166,7 @@ Claudia does it. While Rodrigo creates the base project, she can work on task T0
    ```
 
 2. In Unity Hub → **Projects** → **Add** → **Add project from disk** → choose the `RoughSeas\RoughSeas` folder → open it with 6000.6.7f1. The first time it takes several minutes: Unity generates the `Library` folder, which is not uploaded.
-3. Check that the Unity CLI sees the open editor: `unity status --project-path RoughSeas` should list it as `ready`.
-4. Review and approve the PR on GitHub (how, in the [GitHub workflow](05-github-workflow.md#7-review-the-other-persons-pr)).
+3. Review and approve the PR on GitHub (how, in the [GitHub workflow](05-github-workflow.md#7-review-the-other-persons-pr)).
 
 ## Troubleshooting
 
@@ -183,4 +178,3 @@ Claudia does it. While Rodrigo creates the base project, she can work on task T0
 | `git push` asks for a username and password | Let the browser open and sign in to GitHub; Git remembers it. |
 | `git push` says *rejected* | Someone pushed changes first: pull them before trying again. |
 | Red errors in the console when opening the project | Wait for Unity to finish importing. If they remain, check the first error in the console. |
-| `unity status` does not list the editor | Wait for Unity to finish importing and click on its window. If Unity opened in **Safe Mode**, there are compile errors: fix them and restart Unity. |
