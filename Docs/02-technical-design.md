@@ -1,6 +1,6 @@
 # Technical design
 
-This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is the guide we follow when programming. The UML version is the [class diagram](deliverable-1/class-diagram.drawio) from deliverable 1: where a method signature differs between the two, the diagram wins. The diagram stays as it was delivered, so what came later is only here, and there this document wins: `SpawnConfig`, with the fields it takes from `MatchConfig`, and the story classes.
+This document explains how the code is organised: which modules there are, what each class does, how they communicate and which design patterns we use and why. It is the guide we follow when programming. The UML version is the [class diagram](deliverable-1/class-diagram.drawio) from deliverable 1: where a method signature differs between the two, the diagram wins. The diagram stays as it was delivered, so what came later is only here, and there this document wins: `SpawnConfig`, with the fields it takes from `MatchConfig`, the story classes, `IslandPalette` and how a `Route` is created.
 
 - **Everything is in English:** classes, methods, variables, comments, asset and scene names, and the documentation.
 - **It is a proposal:** it can change, but through a PR, logging the change in [decisions.md](decisions.md).
@@ -63,6 +63,7 @@ Downwards: method calls.   Upwards: events.
 | `IslandColor` | Enumeration: `Red`, `Blue`, `Yellow`. |
 | `Difficulty` | Enumeration: `Easy`, `Hard`. |
 | `IPoolable` | Interface for recyclable objects: `OnTakenFromPool()` and `OnReturnedToPool()`. |
+| `IslandPalette` | ScriptableObject with the material for each `IslandColor`, which `GetMaterial(IslandColor island)` returns. There is one asset for each kind of thing we paint: ships, routes, islands… |
 | `ObjectPool<T> where T : Component, IPoolable` | Generic pool. `Get()` returns a deactivated object from storage, or creates one if there is none. `Release(item)` deactivates it and stores it for reuse. |
 
 ### World
@@ -70,7 +71,7 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `Island` | An island with its `IslandColor`. Its coast has a `Hazard`. |
-| `Port` | A port: its `Color`, its `Kind` (`PortKind.Departure` or `PortKind.Arrival`) and its spawn point. `IsClear()` says whether no ship is blocking the exit. |
+| `Port` | A port: its `Color`, its `Kind` (`PortKind.Departure` or `PortKind.Arrival`) and its spawn point. `IsClear()` says whether no ship is blocking the exit: it looks for ships in the `Ships` physics layer. |
 | `PortKind` | Enumeration: `Departure`, `Arrival`. |
 | `Hazard` | Marks rocks, coasts and the reef at the edge. A merchant ship that touches it sinks; the pirate bounces off. |
 
@@ -78,7 +79,7 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `Route` | A plain C# class, not a `MonoBehaviour`. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
+| `Route` | A plain C# class, not a `MonoBehaviour`. It is created with the position of the ship, and `AddPoint(Vector3 point)` adds its points in order. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
 | `IRouteFollower` | Interface for anything that can follow a route: `GetPosition()`, `GetRouteColor()` (an `IslandColor`) and `SetRoute(Route route)`. Implemented by `MerchantShip`. |
 | `RouteDrawer` | Turns the mouse into routes. It reads the `Draw` and `Point` actions from the Input Actions. On press it selects the ship under the cursor; while dragging, it intersects the camera ray with the water plane and adds a point every so often; on release, it calls `SetRoute`. It only knows `IRouteFollower`, not the ship class. |
 | `RouteView` | Draws what is left of the route with a `LineRenderer`, in the ship's colour. |
@@ -394,6 +395,7 @@ RoughSeas/Assets/
   - ships have a kinematic `Rigidbody` and *trigger* colliders;
   - they move in `FixedUpdate` on the XZ plane;
   - collisions are detected with `OnTriggerEnter`;
+  - every ship, the pirate included, is in the `Ships` physics layer (number 6), so ports and the mouse only look for ships;
   - no "real" physics (forces, waves).
 - **Mouse:** the camera ray is intersected with a mathematical `Plane` at water level (y = 0), not with colliders.
 - **Input:** the new Input System, with an Input Actions asset (`GameControls`).
