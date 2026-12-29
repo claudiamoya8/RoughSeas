@@ -157,7 +157,7 @@ The technical details are in the [technical design](02-technical-design.md).
 - **Story:** an intro before the first match, a warning when the pirate arrives and a closing line on the end screen. The texts are in [Story](#story).
 - **Controls:** left-click and drag to draw routes; Esc to pause.
 - **On screen:** ships delivered (x/20), ships sunk (x/3), time and a pause button.
-- **Ship spawning:** at first, one every 8 s. Every 30 s the interval drops by 1 s, down to a minimum of 3 s. The departure port and the ship type are chosen at random. If the chosen port is blocked, the ship waits until it is clear.
+- **Ship spawning:** the first ship leaves 3 s after the match starts and, at first, there is one every 8 s. Every 30 s the interval drops by 1 s, down to a minimum of 3 s. The departure port and the ship type are chosen at random, only among the ports that are clear. If they are all blocked, the ship waits until one is clear.
 - **Victory:** deliver 20 ships.
 - **Defeat:** 3 ships sunk.
 - **Score:**
@@ -176,6 +176,7 @@ All numbers are **starting values** that we will tune by playing. They are not w
 |---|---|---|
 | Ships to deliver to win | 20 | `MatchConfig` |
 | Ships sunk to lose | 3 | `MatchConfig` |
+| First ship | 3 s after the match starts | `SpawnConfig` |
 | Spawn interval | starts at 8 s, drops 1 s every 30 s, minimum 3 s | `SpawnConfig` |
 | Pirate arrival | at 30 s | `SpawnConfig` |
 | Collision warning | 1.5 s before | `MatchConfig` |
