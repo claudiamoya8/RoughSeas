@@ -247,7 +247,7 @@ We follow the structure of the dinosaur example from class: an abstract state cl
 | `IntroState` | `Time.timeScale = 0` and asks `StoryDirector` to play the intro | Notes in `GameSession` that the intro has been shown | `PlayingState` when the intro ends or is skipped |
 | `PlayingState` | `Time.timeScale = 1`. The first time, starts `SpawnScheduler` and `PirateSpawner`. | — | `PausedState` with Esc or the pause button; `GameOverState` on victory or defeat |
 | `PausedState` | `Time.timeScale = 0` and raises `OnPaused` | `Time.timeScale = 1` and raises `OnResumed` | `PlayingState` with Esc or the button |
-| `GameOverState` | Stops ship spawning and the pirate, calculates the score, saves the high score and raises `OnMatchEnded` | — | Play again reloads the scene; Menu loads `MainMenu` |
+| `GameOverState` | `Time.timeScale = 0`, stops ship spawning and the pirate, calculates the score, saves the high score and raises `OnMatchEnded` | — | Play again reloads the scene; Menu loads `MainMenu` |
 
 The match starts in `IntroState`, or directly in `PlayingState` if the intro has already been shown.
 

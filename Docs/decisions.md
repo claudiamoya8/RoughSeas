@@ -4,6 +4,10 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 
 ## 2026-12-29
 
+- **First ship** (task T11): it leaves 3 s after the match starts, so the player does not wait 8 s in front of an empty sea. The number is `firstShipDelay`, in `SpawnConfig`.
+- **Blocked ports** (task T11): the port of each ship is chosen only among the ones that are clear. If they are all blocked, the ship waits until one is clear.
+- **End of the match** (task T12): the sea stops as soon as the match is won or lost, so nothing else can happen behind the end screen.
+- **Last delivery and last sinking at the same time** (task T12): the first one to happen decides the match, and the scoreboard ignores everything after it. When two ships crash with two already sunk, the match ends with 3 sunk, not 4.
 - **Map** (task T06): the islands, the rocks and the reef are a single prefab, `Map`, so the `Training` scene can repeat it. The water and the camera are in the `Game` scene. For now everything is made of basic shapes.
 - **Map sizes:** the sea measures 32 × 19 units. The three straits are about 1.3 units wide: any ship has at least 0.3 units free on each side, and two ships side by side would touch or almost touch. A ship that leaves a port in a straight line has at least 5 s of free sea, whatever its type.
 - **Colour of an island:** it is chosen only in `Island`, which paints itself and passes the colour on to its ports with `Port.SetColor`. That way an island and its ports always match.
