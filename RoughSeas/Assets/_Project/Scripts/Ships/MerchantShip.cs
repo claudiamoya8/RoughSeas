@@ -10,17 +10,30 @@ namespace RoughSeas.Ships
     /// </summary>
     public class MerchantShip : Ship, IPoolable, IRouteFollower
     {
-        private ShipType type;
-        private IslandColor destination;
+        [SerializeField] private ShipType type;
+        [SerializeField] private IslandColor destination;
+        [SerializeField] private IslandPalette palette;
+
         private Route route;
+        private GameObject model;
 
         public event Action<MerchantShip> OnDelivered;
         public event Action<MerchantShip, SinkCause> OnSunk;
 
         public void Setup(ShipType type, IslandColor destination)
         {
+            // A ship from the pool that comes back as the same type keeps its model.
+            bool needsModel = model == null || this.type != type;
+
             this.type = type;
             this.destination = destination;
+
+            if (needsModel)
+            {
+                ReplaceModel();
+            }
+
+            PaintModel();
         }
 
         public void Dock()
@@ -55,6 +68,49 @@ namespace RoughSeas.Ships
 
         public void OnReturnedToPool()
         {
+        }
+
+        protected override Vector3 GetDesiredHeading()
+        {
+            return Heading;
+        }
+
+        protected override float GetTargetSpeed()
+        {
+            return type.Speed;
+        }
+
+        protected override float GetTurnRate()
+        {
+            return type.TurnRate;
+        }
+
+        private void Start()
+        {
+            // Ships placed by hand in a test scene have not been set up by the factory.
+            if (model == null)
+            {
+                Setup(type, destination);
+            }
+        }
+
+        private void ReplaceModel()
+        {
+            if (model != null)
+            {
+                Destroy(model);
+            }
+
+            model = Instantiate(type.Model, transform);
+            transform.localScale = Vector3.one * type.Size;
+        }
+
+        private void PaintModel()
+        {
+            foreach (Renderer part in model.GetComponentsInChildren<Renderer>())
+            {
+                part.sharedMaterial = palette.GetMaterial(destination);
+            }
         }
     }
 }

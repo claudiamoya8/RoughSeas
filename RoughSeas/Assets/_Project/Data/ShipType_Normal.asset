@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50f0bb8730995674b8e0119379f9486b, type: 3}
+  m_Name: ShipType_Normal
+  m_EditorClassIdentifier: Assembly-CSharp::RoughSeas.Ships.ShipType
+  displayName: Normal
+  speed: 1.5
+  turnRate: 130
+  size: 1
+  model: {fileID: 2058544682850673494, guid: c22d6e2b2b88406418aa8d59d15111c3, type: 3}
