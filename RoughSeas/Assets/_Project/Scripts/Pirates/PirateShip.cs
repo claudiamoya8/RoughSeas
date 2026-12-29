@@ -1,4 +1,5 @@
 using RoughSeas.Ships;
+using UnityEngine;
 
 namespace RoughSeas.Pirates
 {
@@ -12,6 +13,21 @@ namespace RoughSeas.Pirates
         public void SetBrain(IPirateController brain)
         {
             this.brain = brain;
+        }
+
+        protected override Vector3 GetDesiredHeading()
+        {
+            return Heading;
+        }
+
+        protected override float GetTargetSpeed()
+        {
+            return CurrentSpeed;
+        }
+
+        protected override float GetTurnRate()
+        {
+            return 0f;
         }
     }
 }

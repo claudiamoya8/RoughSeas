@@ -8,6 +8,9 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Map sizes:** the sea measures 32 × 19 units. The three straits are about 1.3 units wide: any ship has at least 0.3 units free on each side, and two ships side by side would touch or almost touch. A ship that leaves a port in a straight line has at least 5 s of free sea, whatever its type.
 - **Colour of an island:** it is chosen only in `Island`, which paints itself and passes the colour on to its ports with `Port.SetColor`. That way an island and its ports always match.
 - **Camera:** at (0, 30, −15.5), looking down 64°, with a field of view of 40°. The whole reef is visible on 16:9 and 16:10 screens.
+- **Merchant ships have no flag** (task T07): each one is painted in the colour of its destination island, because a flag is hard to see from the camera.
+- **Ship models** (task T07): a cargo ship, a sailing boat and a speedboat from Kenney's *Watercraft Kit* (CC0), in `Assets/ThirdParty/Kenney/WatercraftKit`. The ships use them from the start, so T28 no longer includes them.
+- **`Sandbox_Rodrigo`** (task T07) repeats the map, the water and the camera of `Game`, so the ships can be tested on the real map without touching that scene. It also has the `ShipFactory` and the `SpawnScheduler`: *Begin*, in the menu of the `SpawnScheduler`, makes ships leave the ports.
 
 ## 2026-12-28
 
