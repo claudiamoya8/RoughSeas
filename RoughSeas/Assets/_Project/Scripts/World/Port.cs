@@ -19,6 +19,14 @@ namespace RoughSeas.World
         public Transform SpawnPoint => spawnPoint;
 
         /// <summary>
+        /// Called by the island the port belongs to.
+        /// </summary>
+        public void SetColor(IslandColor color)
+        {
+            this.color = color;
+        }
+
+        /// <summary>
         /// Whether no ship is blocking the exit.
         /// </summary>
         public bool IsClear()

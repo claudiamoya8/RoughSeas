@@ -2,6 +2,13 @@
 
 Log of what we decide, with dates. Whoever implements a decision logs it here in their PR. Newest first; if a decision changes an earlier one, the newest wins.
 
+## 2026-12-29
+
+- **Map** (task T06): the islands, the rocks and the reef are a single prefab, `Map`, so the `Training` scene can repeat it. The water and the camera are in the `Game` scene. For now everything is made of basic shapes.
+- **Map sizes:** the sea measures 32 × 19 units. The three straits are about 1.3 units wide: any ship has at least 0.3 units free on each side, and two ships side by side would touch or almost touch. A ship that leaves a port in a straight line has at least 5 s of free sea, whatever its type.
+- **Colour of an island:** it is chosen only in `Island`, which paints itself and passes the colour on to its ports with `Port.SetColor`. That way an island and its ports always match.
+- **Camera:** at (0, 30, −15.5), looking down 64°, with a field of view of 40°. The whole reef is visible on 16:9 and 16:10 screens.
+
 ## 2026-12-28
 
 - **Story:** the game tells a short story. A storm has cut the islands off, the player is Nora, the new harbour pilot, and the pirate is Captain Morrow, who had that job before her. The texts are in [The game](01-game.md#story) and the classes in the [technical design](02-technical-design.md). It is task T35, in version 0.2.

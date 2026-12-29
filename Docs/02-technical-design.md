@@ -70,8 +70,8 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `Island` | An island with its `IslandColor`. Its coast has a `Hazard`. |
-| `Port` | A port: its `Color`, its `Kind` (`PortKind.Departure` or `PortKind.Arrival`) and its spawn point. `IsClear()` says whether no ship is blocking the exit: it looks for ships in the `Ships` physics layer. |
+| `Island` | An island with its `IslandColor`, which is chosen only here. It paints itself with its `IslandPalette` and gives the colour to its two ports. Its coast has a `Hazard`. |
+| `Port` | A port: its `Color`, which its island sets with `SetColor(IslandColor color)`, its `Kind` (`PortKind.Departure` or `PortKind.Arrival`) and its spawn point. `IsClear()` says whether no ship is blocking the exit: it looks for ships in the `Ships` physics layer. |
 | `PortKind` | Enumeration: `Departure`, `Arrival`. |
 | `Hazard` | Marks rocks, coasts and the reef at the edge. A merchant ship that touches it sinks; the pirate bounces off. |
 
@@ -367,6 +367,7 @@ They are in `Assets/_Project/Data/`.
 | `ShipType_Slow`, `ShipType_Normal`, `ShipType_Fast` | `ShipType` | Name, speed, turn rate, size and model |
 | `PirateConfig` | `PirateConfig` | Speeds, turn rate, cannon range and reload time, cannonball speed and detection radius |
 | `Dialogue_Intro`, `Dialogue_PirateArrival`, `Dialogue_Victory`, `Dialogue_Defeat` | `Dialogue` | The lines of each conversation and how long they stay |
+| `IslandPalette_*` | `IslandPalette` | The material for each island colour. There is one asset for each kind of thing we paint, such as `IslandPalette_Islands` |
 
 When there are levels, a `LevelConfig` will be added for each one.
 
@@ -379,7 +380,7 @@ RoughSeas/Assets/
 │   ├── Prefabs/      Ships/ Pirates/ World/ UI/
 │   ├── Scenes/       MainMenu, Game, Training
 │   │   └── Sandbox/  Sandbox_Rodrigo, Sandbox_Claudia
-│   ├── Data/         MatchConfig, SpawnConfig, ShipType_*, PirateConfig, Dialogue_*
+│   ├── Data/         MatchConfig, SpawnConfig, ShipType_*, PirateConfig, Dialogue_*, IslandPalette_*
 │   ├── Input/        GameControls (Input Actions)
 │   ├── Materials/
 │   └── AI/Models/    PirateEasy.onnx, PirateHard.onnx
@@ -387,7 +388,7 @@ RoughSeas/Assets/
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.
-- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
+- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
 
 ## 10. Technical decisions
 
