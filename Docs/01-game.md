@@ -15,7 +15,7 @@ Inspiration: route-drawing games such as *Harbor Master* or *Flight Control*. Wh
 
 Before your first match, a short conversation tells you who you are and why the ships need you (see [Story](#story)).
 
-The sea starts empty. After a few seconds the first ship leaves a departure port, painted in the colour of the island it is heading to. You click on it and, without releasing the button, drag: you are drawing its route on the water. When you release, the ship follows the route to its port and disappears. That is one ship delivered.
+The sea starts empty. After a few seconds the first ship leaves a departure port, painted in the colour of the island it is heading to. You click on it and, without releasing the button, drag: you are drawing its route on the water. The ship follows the line while you draw it and, when it reaches its port, it disappears. That is one ship delivered.
 
 More and more ships appear, closer and closer together, some slow and some fast. Their routes start to cross, especially in the straits, and you have to work out when each ship will pass. There is no stop button: if a ship needs to wait, you draw it a detour.
 
@@ -109,10 +109,10 @@ The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tun
 ### Drawing routes (the core mechanic)
 
 - Left-click on a ship and drag without releasing: a line is drawn on the water, in the ship's colour.
-- On release, the ship follows the line, smoothing the curves, and the line is erased as the ship advances.
+- The ship follows the line as soon as you start drawing it, and the line is erased as the ship advances. When you release the button, the curves are smoothed.
 - If the line ends inside the correct arrival port, the ship docks when it gets there. If it ends anywhere else, the ship sails straight on from the end of the line.
 - A ship's route can be redrawn at any time; the new one replaces the old one.
-- Time does not stop while you draw.
+- Time does not stop while you draw. When the match is paused or over, you cannot draw.
 - There is no stop button: to make a ship wait, draw it a detour.
 
 The challenge: with many ships, routes have to cross, especially in the straits. Drawing well is not enough: you have to work out **when** each ship passes each point, and that is why the different speeds matter.
