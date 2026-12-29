@@ -13,7 +13,7 @@ Each of us owns some modules of the [technical design](02-technical-design.md). 
 | Shared parts | Creates `Common` and the Input Actions (task T05) | Programs `ObjectPool<T>` in `Common` (task T11) |
 | Scenes | `Sandbox_Rodrigo` | `Game`, `MainMenu`, `Training` and `Sandbox_Claudia` |
 | ML-Agents | The agent, its rewards, the `.yaml` and the training runs | The training scene |
-| Visual assets | Ships, flags, pirate, cannonballs and effects | Islands, water, sky, UI and sound |
+| Visual assets | Ships, pirate, cannonballs and effects | Islands, water, sky, UI and sound |
 | Deliverable 1 | Reviews the description and uploads the class diagram | Project description, class diagram and building the zip |
 | GitHub | Uploads the documentation in the first PR | Created the repository and owns it |
 
@@ -67,7 +67,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
 | T06 | Milestone A. Test map in `Game` with basic shapes: water, 3 islands, 6 ports, rocks, reef, 2 or 3 straits and a fixed camera (`World` module) (done) | Claudia | T05 |
-| T07 | Milestone A. `Ship` and `MerchantShip` sailing straight, with the three `ShipType` assets | Rodrigo | T05 |
+| T07 | Milestone A. `Ship` and `MerchantShip` sailing straight, with the three `ShipType` assets and their models (done) | Rodrigo | T05 |
 | T08 | Milestone B. `Route`, `RouteDrawer` and `RouteView`: draw, smooth and follow the route, erase it as the ship advances and allow redrawing it | Rodrigo | T07 |
 | T09 | Milestone C. Docking at the port of the right colour (`Dock` and `OnDelivered`) | Rodrigo | T06, T07 |
 | T10 | Milestone C. Collisions and sinking (with another merchant ship, obstacles and the reef) and the red warning | Rodrigo | T06, T07 |
@@ -109,7 +109,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
 | T27 | Milestone H. High scores: `HighScoreTable`, `HighScoreStorage` and their screen | Claudia | T12 |
-| T28 | Milestone H. Existing assets for ships, flags, pirate, cannonballs and effects | Rodrigo | T10, T20 |
+| T28 | Milestone H. Existing assets for the pirate, cannonballs and effects | Rodrigo | T10, T20 |
 | T29 | Milestone H. Existing assets for islands, water, sky and UI, and sound | Claudia | T13 |
 | T30 | Final build tested on both computers | Both | Everything above |
 

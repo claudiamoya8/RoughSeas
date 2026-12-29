@@ -15,7 +15,7 @@ Inspiration: route-drawing games such as *Harbor Master* or *Flight Control*. Wh
 
 Before your first match, a short conversation tells you who you are and why the ships need you (see [Story](#story)).
 
-The sea starts empty. After a few seconds the first ship leaves a departure port, flying the flag colour of the island it is heading to. You click on it and, without releasing the button, drag: you are drawing its route on the water. When you release, the ship follows the route to its port and disappears. That is one ship delivered.
+The sea starts empty. After a few seconds the first ship leaves a departure port, painted in the colour of the island it is heading to. You click on it and, without releasing the button, drag: you are drawing its route on the water. When you release, the ship follows the route to its port and disappears. That is one ship delivered.
 
 More and more ships appear, closer and closer together, some slow and some fast. Their routes start to cross, especially in the straits, and you have to work out when each ship will pass. There is no stop button: if a ship needs to wait, you draw it a detour.
 
@@ -37,7 +37,7 @@ The story explains why there are three islands, why the ships need routes and wh
 | Nora | How rough? |
 | Bruno | The storm cut the islands off. Red has the medicine, Blue has the grain and Yellow has the coal. None of them will get through the winter alone. |
 | Nora | Then the ships have to sail. |
-| Bruno | Their captains do not know these straits. Draw them a route and they will follow it. Every ship flies the colour of the island that is waiting for it. |
+| Bruno | Their captains do not know these straits. Draw them a route and they will follow it. Every ship carries the colour of the island that is waiting for it. |
 | Nora | What happened to the pilot before me? |
 | Bruno | Captain Morrow. He stopped guiding ships and started sinking them. If you see a black sail, keep everyone away from it. |
 
@@ -88,7 +88,7 @@ The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tun
   - **3 islands**: red, blue and yellow;
   - **2 ports per island**:
     - a **departure** port, where ships appear. It faces open sea: a ship leaving in a straight line takes at least 5 s to hit anything;
-    - an **arrival** port, the destination of ships flying that island's colour;
+    - an **arrival** port, the destination of the ships painted in that island's colour;
   - scattered **rocks**;
   - **a reef all around the edge**: a ship that reaches the edge sinks;
   - **2 or 3 straits** between islands and rocks, where only one ship fits. They are shortcuts, but also where crashes are most likely.
@@ -101,7 +101,7 @@ The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tun
 | Normal | 1.5 | Sailing ship |
 | Fast | 2.2 | Speedboat |
 
-- Each ship flies the flag colour of its destination island and appears at the departure port of **another** island.
+- Each ship is painted in the colour of its destination island and appears at the departure port of **another** island.
 - Without a route, it sails straight ahead until the player draws one or until it crashes. It never turns around on its own.
 - If it enters the arrival port of its colour, it disappears and counts as delivered, whether or not it was following a route. If it passes through a port of another colour, it does not dock and keeps going.
 - When two ships will collide in less than 1.5 s if nothing changes, both are highlighted in red.
@@ -189,9 +189,9 @@ All numbers are **starting values** that we will tune by playing. They are not w
 
 We do not make our own art.
 
-- **First:** Unity's basic shapes (cubes, cylinders and flat colours), so the game works as soon as possible.
+- **First:** Unity's basic shapes (cubes, cylinders and flat colours), so the game works as soon as possible. The merchant ships are the exception: they already use existing models.
 - **Once it works:** we replace those shapes with existing, free models, textures, sounds and UI.
-- **Source:** Kenney's packs (for example, the *Pirate Kit*), licensed CC0: they can be used without restrictions. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
+- **Source:** Kenney's packs, licensed CC0: they can be used without restrictions. The merchant ships come from the *Watercraft Kit*; for the rest, one option is the *Pirate Kit*. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
 - **Animations:** simple ones, such as ships rocking, sinking or firing. Done in code or with the ones that come with the assets.
 
 ## From simple to complex

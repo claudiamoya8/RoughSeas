@@ -14,7 +14,7 @@ Guide merchant ships between three islands by drawing their routes with the mous
 ## How to play
 
 - Click a ship and drag to draw its route on the water. The ship follows it.
-- Deliver 20 ships to the port that matches their flag colour to win.
+- Deliver 20 ships to the port of their colour to win.
 - If 3 ships sink, you lose.
 - Ships sink when they hit each other, a rock, a coast, the reef around the map, the pirate or a cannonball.
 - Press Esc to pause.
