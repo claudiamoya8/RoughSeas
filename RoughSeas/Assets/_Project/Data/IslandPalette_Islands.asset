@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9713485a73b970248b0562b132673404, type: 3}
+  m_Name: IslandPalette_Islands
+  m_EditorClassIdentifier: Assembly-CSharp::RoughSeas.Common.IslandPalette
+  red: {fileID: 2100000, guid: 3497e54b23695124e9b353e8cf138bb4, type: 2}
+  blue: {fileID: 2100000, guid: 4953c3335b8102c498d20c417f2abdec, type: 2}
+  yellow: {fileID: 2100000, guid: 521d48cb64b5e574bb5252ed72d6066c, type: 2}
