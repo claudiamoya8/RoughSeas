@@ -58,9 +58,9 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T01 | Create the `RoughSeas` repository on GitHub, configure it and invite Rodrigo (done) | Claudia | — |
 | T02 | Upload the documentation in a PR, replacing the initial brief (`Docs/game_brief.md`) (done) | Rodrigo | T01 |
-| T03 | Base Unity project: 6000.6.7f1, Universal 3D template, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) | Rodrigo | T02 |
-| T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md | Claudia | Unity 6000.6.7f1 installed |
-| T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`, `IslandPalette`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`) the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) and the `Ships` physics layer | Rodrigo (Claudia reviews) | T03 |
+| T03 | Base Unity project: 6000.6.7f1, Universal 3D template, `_Project/` folders and empty scenes (`MainMenu`, `Game`, `Training`, `Sandbox_Rodrigo`, `Sandbox_Claudia`) (done) | Rodrigo | T02 |
+| T04 | ML-Agents test in a separate throwaway project: install the package and Python with uv, train an example for a few minutes and log the working versions in decisions.md (done) | Claudia | Unity 6000.6.7f1 installed |
+| T05 | Shared contracts, so we can work in parallel: signatures and events, but no logic yet. `Common` (`IslandColor`, `Difficulty`, `IPoolable`, `IslandPalette`), `World` (`Port`, `PortKind`, `Hazard`; Claudia's once merged), `Routes` (`Route`, `IRouteFollower`), `Ships` (`Ship`, `ShipType`, `SinkCause`, `MerchantShip`), `Pirates` (`PirateShip`, `IPirateController`, `PirateAction`), the `GameControls` Input Actions (`Draw`, `Point`, `Pause`) and the `Ships` physics layer (done) | Rodrigo (Claudia reviews) | T03 |
 
 ### Version 0.1: the base game, without the pirate
 
@@ -132,7 +132,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | Finished by | What | Tasks |
 |---|---|---|
 | 5 Dec | Repository, documentation and **Deliverable 1** (done) | T01, T02, T15–T17 |
-| 29 Dec | Phase 0: base Unity project, ML-Agents test and contracts | T03–T05 |
+| 29 Dec | Phase 0: base Unity project, ML-Agents test and contracts (done) | T03–T05 |
 | 2 Jan | Version 0.1 | T06–T14 |
 | 4 Jan | Version 0.2, with the story | T18–T22, T35 |
 | 7 Jan | Version 0.3. Training can run overnight. | T23–T26 |
