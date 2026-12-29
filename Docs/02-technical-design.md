@@ -326,7 +326,7 @@ This is `StateMachinePirateController` (section 5). It is used:
 
 ### ML-Agents agent (version 0.3)
 
-- **Tools:** the `com.unity.ml-agents` package (4.x) in Unity and, in Python 3.10.12, `mlagents` 1.1.0, installed with uv. Task T04 checks that they work in Unity 6000.6.7f1 and logs the versions in decisions.md.
+- **Tools:** the `com.unity.ml-agents` package 4.2.0 in Unity and, in Python 3.10.12, `mlagents` 1.1.0, installed with uv. They work in Unity 6000.6.7f1 (task T04). The other versions and the commands are in [decisions.md](decisions.md).
 - **Observations:** all normalised between −1 and 1, and relative to the pirate. That way what it learns is valid wherever it is, and also on other maps.
 
   | Observation | Values |

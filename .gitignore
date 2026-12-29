@@ -49,4 +49,6 @@ Desktop.ini
 # ML-Agents
 /Training/results/
 /Training/.venv/
+/RoughSeas/Assets/ML-Agents/
+/RoughSeas/Assets/ML-Agents.meta
 __pycache__/
