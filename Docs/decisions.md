@@ -9,7 +9,7 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Training deadline:** the night of 7 January. If the model does not play better than the state machine by then, we deliver the state machine.
 - **Unity:** 6000.6.7f1 instead of 6000.6.8f1. It is the version used in class, and the teacher allows it.
 - **Pipeline package:** the project does not include `com.unity.pipeline`. Whoever uses it adds it on their own computer and removes it before committing. This changes the entry of 11 November.
-- **ML-Agents works with our Unity version** (task T04). We trained a small boat in a separate project, with the same kind of inputs and outputs as the pirate: 20 observations, a ray sensor and three discrete branches. After 120,000 steps, the trained boat reached its target in 1,649 of 1,654 attempts inside Unity. Steering at random, it did so in 30 of 532.
+- **ML-Agents works with our Unity version** (task T04). In a separate project, we trained a small boat to reach a target. Its inputs and outputs have the same format as the pirate's: 20 observations, a ray sensor and three discrete branches. After 120,000 steps, the trained boat reached its target in 1,649 of 1,654 attempts inside Unity. Steering at random, it did so in 30 of 532. The task was much simpler than the pirate's: only 3 observations had real values and the sea was empty. It shows that the tools work, not that the pirate will learn.
   - **Unity:** `com.unity.ml-agents` 4.2.0, which brings `com.unity.ai.inference` 2.6.1.
   - **Python:** 3.10.12, with `mlagents` 1.1.0, `torch` 2.8.0 and `setuptools` 80.9.0. Newer versions fail: `torch` from 2.9 breaks the model export, and `setuptools` from 82 breaks `mlagents`. These commands, run at the repository root, install the right ones:
 
@@ -18,7 +18,7 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
     uv pip install --python Training\.venv --exclude-newer 2025-09-01 torch==2.8.0 mlagents==1.1.0
     ```
 
-  - **Adding the package (T24):** Unity adds the symbol `SENTIS_ANALYTICS_ENABLED` to `ProjectSettings.asset`. It depends on the analytics setting of each computer, so commit it with the package and discard later changes to it.
+  - **Adding the package (T24):** Unity adds two symbols to `ProjectSettings.asset`, `SENTIS_ANALYTICS_ENABLED` and `APP_UI_EDITOR_ONLY`. The first one depends on the analytics setting of each computer, so commit them with the package and discard later changes to that line.
   - **Training (T25):** start the trainer first and press Play when it says it is listening. Do not edit scripts meanwhile, because recompiling cuts the connection. The more boats in the scene, the faster it trains: on a laptop without a dedicated graphics card, a simpler boat ran at about 1,250 steps per second with 36 copies and 3,100 with 144.
 - **Issues are optional:** we open one only when it helps. Branches carry the task code (`feature/t08-route-drawing`), and the user story and acceptance criteria go in the PR description.
 - **Merged branches stay on GitHub**, so each person's work can still be seen. A merged branch is never used again.
