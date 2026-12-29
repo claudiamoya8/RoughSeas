@@ -117,7 +117,7 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `ShipFactory` | Merchant ship factory. `Create(ShipType type, Port departure, IslandColor destination)` takes a ship from the pool, applies its type and destination, places it at the port and raises `OnShipSpawned`. When the ship is delivered or sinks, it returns it to the pool. |
-| `SpawnConfig` | ScriptableObject with the spawning numbers: `firstSpawnInterval` (8 s), `intervalDrop` (1 s), `intervalDropPeriod` (how often the interval drops, 30 s), `minSpawnInterval` (3 s), `pirateArrivalTime` (30 s) and `piratePrefabs` (one for each difficulty). It lives here and not in `MatchConfig` so that `Spawning` does not depend on `Core`. |
+| `SpawnConfig` | ScriptableObject with the spawning numbers: `firstShipDelay` (3 s), `firstSpawnInterval` (8 s), `intervalDrop` (1 s), `intervalDropPeriod` (how often the interval drops, 30 s), `minSpawnInterval` (3 s), `pirateArrivalTime` (30 s) and `piratePrefabs` (one for each difficulty). It lives here and not in `MatchConfig` so that `Spawning` does not depend on `Core`. |
 | `SpawnScheduler` | Decides when and where each ship appears: the rate from `SpawnConfig` (from 8 s down to 3 s), a random free departure port, a random type and a destination different from the departure island. It has `Begin()` and `Stop()`. |
 | `PirateSpawner` | When the time in `SpawnConfig` comes (30 s), it creates the pirate from the prefab of the chosen difficulty. It has `Begin(Difficulty difficulty)`, `Stop()` and the `OnPirateSpawned` event. |
 
