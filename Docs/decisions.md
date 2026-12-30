@@ -19,6 +19,9 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Drawing with the time stopped** (task T08): when `Time.timeScale` is 0, on the pause and end screens, the mouse does not draw. If the match is paused halfway through a line, the route stays as it is.
 - **`RouteDrawer`** (task T08) is a prefab with everything set except the camera, which each scene gives it. It selects the closest ship within 1 unit of the cursor, so there is no need to click exactly on it.
 - **Start of a route** (task T09): a route starts at the point where the mouse is pressed, not at the ship, which keeps sailing in the meantime. Before, pressing a little behind a ship and dragging forward made it turn around to reach the first point. This changes the entry of 28 December.
+- **`CollisionWarning`** (task T10) closes the dependency left open on 28 December. The warning time is a field of this component, in the `MerchantShip` prefab, and leaves `MatchConfig`. The component works on its own, so `MerchantShip` does not have the `warning` field of the class diagram.
+- **The warning is a red ring** around the ship (task T10), because painting the ship red would not be noticed on the red ones.
+- **A merchant ship that sinks leaves an explosion** (task T10). `SinkEffect`, a component of the `MerchantShip` prefab, listens to `OnSunk` and creates the `Explosion` prefab. It is made with Unity's particles, without downloaded assets, and it ignores `Time.timeScale`, so it does not stay frozen when the match ends with that ship. T28 keeps the effects of the pirate and the cannonballs.
 
 ## 2026-12-28
 

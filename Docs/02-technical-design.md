@@ -92,7 +92,8 @@ Downwards: method calls.   Upwards: events.
 | `MerchantShip : Ship, IPoolable, IRouteFollower` | The merchant ship. It knows its `ShipType`, its destination colour and its route. With a route, it follows it; without one, it sails straight. It docks with `Dock()` when it enters the port of its colour and sinks with `Sink(SinkCause cause)`. In both cases it deactivates itself and then raises its event, `OnDelivered` or `OnSunk`, only once. |
 | `ShipType` | ScriptableObject with what all ships of one type share: name, speed, turn rate, size and model. There are three assets: slow, normal and fast. |
 | `SinkCause` | Enumeration: `ShipCollision`, `Hazard`, `Pirate`, `Cannonball`. |
-| `CollisionWarning` | Checks whether the ship will collide with another merchant ship in less than 1.5 s if nothing changes and, if so, highlights it in red. |
+| `CollisionWarning` | Checks whether the ship will collide with another merchant ship in less than 1.5 s if nothing changes and, if so, shows a red ring around it. It works on its own: the warning time is one of its fields, and no other class calls it. |
+| `SinkEffect` | Listens to `OnSunk` on its own ship and creates an explosion where it was. The explosion is a separate object that destroys itself when it ends, because the ship goes back to the pool at once. |
 
 ### Pirates
 
@@ -134,7 +135,7 @@ Downwards: method calls.   Upwards: events.
 | `HighScoreEntry` | Struct for one high score: score, result, difficulty and date. |
 | `HighScoreStorage` | Saves and loads the high scores as JSON in `Application.persistentDataPath`. |
 | `GameSession` | The game's only Singleton. It keeps the chosen difficulty when going from the menu to the match, and remembers whether the intro has already been shown, so playing again does not repeat it. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, it creates itself with Easy difficulty. |
-| `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, collision warning, score and number of high scores. |
+| `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, score and number of high scores. |
 | `DialogueLine` | Serializable struct with one line of the story: who speaks and what they say. |
 | `Dialogue` | ScriptableObject with a list of `DialogueLine` and the seconds each line stays before moving on by itself (0 means it waits for a click). |
 | `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro, `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. |
@@ -158,7 +159,7 @@ Lower modules notify higher ones with C# events (`event Action<…>`), as in uni
 |---|---|---|---|
 | `ShipFactory` | `OnShipSpawned(MerchantShip ship)` | `MatchStats` | Subscribe to that ship's events |
 | `MerchantShip` | `OnDelivered(MerchantShip ship)` | `MatchStats`, `ShipFactory` | Count a delivery and return the ship to the pool |
-| `MerchantShip` | `OnSunk(MerchantShip ship, SinkCause cause)` | `MatchStats`, `ShipFactory` | Count a sinking and return the ship to the pool |
+| `MerchantShip` | `OnSunk(MerchantShip ship, SinkCause cause)` | `MatchStats`, `ShipFactory`, `SinkEffect` | Count a sinking, return the ship to the pool and show the explosion |
 | `Cannonball` | `OnResolved(Cannonball ball, bool hit)` | `Cannon` | Know whether the shot hit and return the cannonball to the pool |
 | `Cannon` | `OnShotResolved(bool hit)` | `PirateAgent` | Reward for hitting or missing |
 | `PirateShip` | `OnRammedShip`, `OnHitObstacle` | `PirateAgent` | Rewards for ramming or crashing |
@@ -362,7 +363,7 @@ They are in `Assets/_Project/Data/`.
 
 | Asset | Class | What it stores |
 |---|---|---|
-| `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), collision warning, score and number of high scores |
+| `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), score and number of high scores |
 | `SpawnConfig` | `SpawnConfig` | Spawn rate, pirate arrival and the pirate prefab for each difficulty |
 | `ShipType_Slow`, `ShipType_Normal`, `ShipType_Fast` | `ShipType` | Name, speed, turn rate, size and model |
 | `PirateConfig` | `PirateConfig` | Speeds, turn rate, cannon range and reload time, cannonball speed and detection radius |
@@ -388,7 +389,7 @@ RoughSeas/Assets/
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.
-- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
+- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `Explosion` (what is seen when a merchant ship sinks), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
 
 ## 10. Technical decisions
 
