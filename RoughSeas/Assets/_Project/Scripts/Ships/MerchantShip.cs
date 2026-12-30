@@ -13,6 +13,7 @@ namespace RoughSeas.Ships
         [SerializeField] private ShipType type;
         [SerializeField] private IslandColor destination;
         [SerializeField] private IslandPalette palette;
+        [SerializeField] private RouteView routeView;
 
         private Route route;
         private GameObject model;
@@ -59,11 +60,13 @@ namespace RoughSeas.Ships
         public void SetRoute(Route route)
         {
             this.route = route;
+            routeView.Show(route, destination);
         }
 
         public void OnTakenFromPool()
         {
             route = null;
+            routeView.Hide();
         }
 
         public void OnReturnedToPool()
@@ -72,7 +75,13 @@ namespace RoughSeas.Ships
 
         protected override Vector3 GetDesiredHeading()
         {
-            return Heading;
+            if (route == null)
+            {
+                return Heading;
+            }
+
+            Vector3 nextPoint = route.GetNextPoint(transform.position);
+            return route.IsFinished() ? Heading : nextPoint - transform.position;
         }
 
         protected override float GetTargetSpeed()

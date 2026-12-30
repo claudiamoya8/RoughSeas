@@ -68,7 +68,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T06 | Milestone A. Test map in `Game` with basic shapes: water, 3 islands, 6 ports, rocks, reef, 2 or 3 straits and a fixed camera (`World` module) (done) | Claudia | T05 |
 | T07 | Milestone A. `Ship` and `MerchantShip` sailing straight, with the three `ShipType` assets and their models (done) | Rodrigo | T05 |
-| T08 | Milestone B. `Route`, `RouteDrawer` and `RouteView`: draw, smooth and follow the route, erase it as the ship advances and allow redrawing it | Rodrigo | T07 |
+| T08 | Milestone B. `Route`, `RouteDrawer` and `RouteView`: draw, smooth and follow the route, erase it as the ship advances and allow redrawing it (done) | Rodrigo | T07 |
 | T09 | Milestone C. Docking at the port of the right colour (`Dock` and `OnDelivered`) | Rodrigo | T06, T07 |
 | T10 | Milestone C. Collisions and sinking (with another merchant ship, obstacles and the reef) and the red warning | Rodrigo | T06, T07 |
 | T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports (done) | Claudia | T05 |

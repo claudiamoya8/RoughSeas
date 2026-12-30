@@ -81,7 +81,7 @@ Downwards: method calls.   Upwards: events.
 |---|---|
 | `Route` | A plain C# class, not a `MonoBehaviour`. It is created with the position of the ship, and `AddPoint(Vector3 point)` adds its points in order. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
 | `IRouteFollower` | Interface for anything that can follow a route: `GetPosition()`, `GetRouteColor()` (an `IslandColor`) and `SetRoute(Route route)`. Implemented by `MerchantShip`. |
-| `RouteDrawer` | Turns the mouse into routes. It reads the `Draw` and `Point` actions from the Input Actions. On press it selects the ship under the cursor; while dragging, it intersects the camera ray with the water plane and adds a point every so often; on release, it calls `SetRoute`. It only knows `IRouteFollower`, not the ship class. |
+| `RouteDrawer` | Turns the mouse into routes. It reads the `Draw` and `Point` actions from the Input Actions. On press it selects the ship closest to the cursor; when the mouse moves, it gives that ship a new `Route` with `SetRoute`; while dragging, it intersects the camera ray with the water plane and adds a point every so often; on release, it smooths the route. While the time is stopped, it does not draw. It only knows `IRouteFollower`, not the ship class. |
 | `RouteView` | Draws what is left of the route with a `LineRenderer`, in the ship's colour. |
 
 ### Ships
@@ -388,7 +388,7 @@ RoughSeas/Assets/
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.
-- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
+- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
 
 ## 10. Technical decisions
 

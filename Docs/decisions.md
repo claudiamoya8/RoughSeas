@@ -11,6 +11,9 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Merchant ships have no flag** (task T07): each one is painted in the colour of its destination island, because a flag is hard to see from the camera.
 - **Ship models** (task T07): a cargo ship, a sailing boat and a speedboat from Kenney's *Watercraft Kit* (CC0), in `Assets/ThirdParty/Kenney/WatercraftKit`. The ships use them from the start, so T28 no longer includes them.
 - **`Sandbox_Rodrigo`** (task T07) repeats the map, the water and the camera of `Game`, so the ships can be tested on the real map without touching that scene. It also has the `ShipFactory` and the `SpawnScheduler`: *Begin*, in the menu of the `SpawnScheduler`, makes ships leave the ports.
+- **Following a route** (task T08): the ship follows the line while the player is still drawing it, not from the moment the button is released. That way it does not sail away from the start of the line.
+- **Drawing with the time stopped** (task T08): when `Time.timeScale` is 0, on the pause and end screens, the mouse does not draw. If the match is paused halfway through a line, the route stays as it is.
+- **`RouteDrawer`** (task T08) is a prefab with everything set except the camera, which each scene gives it. It selects the closest ship within 1 unit of the cursor, so there is no need to click exactly on it.
 
 ## 2026-12-28
 
