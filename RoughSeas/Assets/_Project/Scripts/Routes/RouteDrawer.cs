@@ -57,7 +57,8 @@ namespace RoughSeas.Routes
             if (route == null)
             {
                 // Not before the mouse moves, so that a simple click keeps the old route.
-                route = new Route(selected.GetPosition());
+                // It starts at the mouse and not at the ship, which may have already sailed past the first points.
+                route = new Route(lastPoint);
                 selected.SetRoute(route);
             }
 

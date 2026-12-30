@@ -18,6 +18,7 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Following a route** (task T08): the ship follows the line while the player is still drawing it, not from the moment the button is released. That way it does not sail away from the start of the line.
 - **Drawing with the time stopped** (task T08): when `Time.timeScale` is 0, on the pause and end screens, the mouse does not draw. If the match is paused halfway through a line, the route stays as it is.
 - **`RouteDrawer`** (task T08) is a prefab with everything set except the camera, which each scene gives it. It selects the closest ship within 1 unit of the cursor, so there is no need to click exactly on it.
+- **Start of a route** (task T09): a route starts at the point where the mouse is pressed, not at the ship, which keeps sailing in the meantime. Before, pressing a little behind a ship and dragging forward made it turn around to reach the first point. This changes the entry of 28 December.
 
 ## 2026-12-28
 

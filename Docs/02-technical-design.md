@@ -79,7 +79,7 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `Route` | A plain C# class, not a `MonoBehaviour`. It is created with the position of the ship, and `AddPoint(Vector3 point)` adds its points in order. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
+| `Route` | A plain C# class, not a `MonoBehaviour`. It is created with the point where the line starts, and `AddPoint(Vector3 point)` adds the rest in order. It stores the list of points, smooths them (Chaikin's algorithm) and gives the next point to head for, discarding the ones already passed. Because it does not depend on Unity, it can be tested if we write tests. |
 | `IRouteFollower` | Interface for anything that can follow a route: `GetPosition()`, `GetRouteColor()` (an `IslandColor`) and `SetRoute(Route route)`. Implemented by `MerchantShip`. |
 | `RouteDrawer` | Turns the mouse into routes. It reads the `Draw` and `Point` actions from the Input Actions. On press it selects the ship closest to the cursor; when the mouse moves, it gives that ship a new `Route` with `SetRoute`; while dragging, it intersects the camera ray with the water plane and adds a point every so often; on release, it smooths the route. While the time is stopped, it does not draw. It only knows `IRouteFollower`, not the ship class. |
 | `RouteView` | Draws what is left of the route with a `LineRenderer`, in the ship's colour. |
@@ -89,7 +89,7 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `Ship` | Abstract class with what merchant ships and the pirate have in common: movement on the water with limited turning. Its `FixedUpdate` moves the ship, and each subclass decides where to go and how fast by overriding `GetDesiredHeading()` and `GetTargetSpeed()`. |
-| `MerchantShip : Ship, IPoolable, IRouteFollower` | The merchant ship. It knows its `ShipType`, its destination colour and its route. With a route, it follows it; without one, it sails straight. It docks with `Dock()` when it enters the port of its colour and sinks with `Sink(SinkCause cause)`. It raises the `OnDelivered` and `OnSunk` events. |
+| `MerchantShip : Ship, IPoolable, IRouteFollower` | The merchant ship. It knows its `ShipType`, its destination colour and its route. With a route, it follows it; without one, it sails straight. It docks with `Dock()` when it enters the port of its colour and sinks with `Sink(SinkCause cause)`. In both cases it deactivates itself and then raises its event, `OnDelivered` or `OnSunk`, only once. |
 | `ShipType` | ScriptableObject with what all ships of one type share: name, speed, turn rate, size and model. There are three assets: slow, normal and fast. |
 | `SinkCause` | Enumeration: `ShipCollision`, `Hazard`, `Pirate`, `Cannonball`. |
 | `CollisionWarning` | Checks whether the ship will collide with another merchant ship in less than 1.5 s if nothing changes and, if so, highlights it in red. |
