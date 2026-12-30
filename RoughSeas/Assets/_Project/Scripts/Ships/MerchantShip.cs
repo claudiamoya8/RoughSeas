@@ -1,6 +1,7 @@
 using System;
 using RoughSeas.Common;
 using RoughSeas.Routes;
+using RoughSeas.World;
 using UnityEngine;
 
 namespace RoughSeas.Ships
@@ -39,12 +40,20 @@ namespace RoughSeas.Ships
 
         public void Dock()
         {
-            OnDelivered?.Invoke(this);
+            if (IsAfloat())
+            {
+                gameObject.SetActive(false);
+                OnDelivered?.Invoke(this);
+            }
         }
 
         public void Sink(SinkCause cause)
         {
-            OnSunk?.Invoke(this, cause);
+            if (IsAfloat())
+            {
+                gameObject.SetActive(false);
+                OnSunk?.Invoke(this, cause);
+            }
         }
 
         public Vector3 GetPosition()
@@ -101,6 +110,25 @@ namespace RoughSeas.Ships
             {
                 Setup(type, destination);
             }
+        }
+
+        private void OnTriggerEnter(Collider other)
+        {
+            if (other.TryGetComponent(out Port port) && IsDestination(port))
+            {
+                Dock();
+            }
+        }
+
+        private bool IsDestination(Port port)
+        {
+            return port.Kind == PortKind.Arrival && port.Color == destination;
+        }
+
+        private bool IsAfloat()
+        {
+            // Ships can touch two things at the same time, but they only dock or sink once.
+            return gameObject.activeSelf;
         }
 
         private void ReplaceModel()
