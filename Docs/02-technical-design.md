@@ -305,6 +305,8 @@ public abstract class PirateState
 
 ## 6. A match, step by step
 
+Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats` and `GameManager`), `RouteDrawer`, `MatchUI` and the event system.
+
 1. In `MainMenu` you choose the difficulty. `GameSession.StartMatch(difficulty)` stores it and loads the `Game` scene.
 2. `GameManager` enters `IntroState`, which stops time while `StoryDirector` plays the intro. When it ends or the player skips it, `GameManager` switches to `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`. If the intro has already been shown, the match goes straight to `PlayingState`.
 3. `SpawnScheduler` asks `ShipFactory` for ships. The factory raises `OnShipSpawned`, and `MatchStats` subscribes to that ship.
