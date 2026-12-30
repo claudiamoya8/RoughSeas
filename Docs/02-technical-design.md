@@ -141,7 +141,7 @@ Downwards: method calls.   Upwards: events.
 
 ### UI
 
-`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`.
+`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `HudView`, `PauseMenuView` and `EndScreenView` are together in the `MatchUI` prefab: each scene gives them its `GameManager` and, to `HudView`, also its `MatchStats`. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`.
 
 ### Training
 
@@ -384,7 +384,7 @@ RoughSeas/Assets/
 │   ├── Input/        GameControls (Input Actions)
 │   ├── Materials/
 │   └── AI/Models/    PirateEasy.onnx, PirateHard.onnx
-└── ThirdParty/       downloaded assets (Kenney, CC0)
+└── ThirdParty/       downloaded assets (Kenney, CC0) and TextMesh Pro
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.

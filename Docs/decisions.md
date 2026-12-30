@@ -4,6 +4,10 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 
 ## 2026-12-29
 
+- **Screens of the match** (task T13): the HUD, the pause screen and the end screen are one prefab, `MatchUI`. The match can also be started again from the pause screen.
+- **Main menu buttons** (task T13): the pause and end screens already have them, but they are hidden until there is a menu to go back to (T21).
+- **Size of the screens** (task T13): they grow with the height of the window, as the map does, so the HUD never covers a ship.
+- **TextMesh Pro** (task T13): its font, shaders and settings are in `Assets/ThirdParty/TextMesh Pro`, as they come with Unity.
 - **First ship** (task T11): it leaves 3 s after the match starts, so the player does not wait 8 s in front of an empty sea. The number is `firstShipDelay`, in `SpawnConfig`.
 - **Blocked ports** (task T11): the port of each ship is chosen only among the ones that are clear. If they are all blocked, the ship waits until one is clear.
 - **End of the match** (task T12): the sea stops as soon as the match is won or lost, so nothing else can happen behind the end screen.
