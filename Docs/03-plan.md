@@ -73,7 +73,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T10 | Milestone C. Collisions and sinking (with another merchant ship, obstacles and the reef) and the red warning | Rodrigo | T06, T07 |
 | T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports (done) | Claudia | T05 |
 | T12 | Milestone E. `MatchConfig`, `GameManager` with its states, `MatchStats`, score, pause with Esc, victory, defeat and play again (done) | Claudia | T11 |
-| T13 | Milestone E. HUD, pause screen and end screen (uGUI) | Claudia | T12 |
+| T13 | Milestone E. HUD, pause screen and end screen (uGUI) (done) | Claudia | T12 |
 | T14 | Windows build of 0.1, tested on the other person's computer | Both | T08 to T13 |
 
 ### Deliverable 1
