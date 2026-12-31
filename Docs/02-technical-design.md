@@ -386,6 +386,8 @@ RoughSeas/Assets/
 │   ├── Data/         MatchConfig, SpawnConfig, ShipType_*, PirateConfig, Dialogue_*, IslandPalette_*
 │   ├── Input/        GameControls (Input Actions)
 │   ├── Materials/
+│   ├── Models/       World/ (the meshes of the map)
+│   ├── Shaders/      Water
 │   └── AI/Models/    PirateEasy.onnx, PirateHard.onnx
 └── ThirdParty/       downloaded assets (Kenney, CC0) and TextMesh Pro
 ```

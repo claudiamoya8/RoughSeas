@@ -69,7 +69,7 @@ The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tun
 | UML design of the main systems, detailing the patterns (deliverable 1) | The [class diagram](deliverable-1/class-diagram.drawio), drawn with draw.io in three pages, with notes pointing out each pattern. |
 | Builds and runs on PC or Mac without crashes | A Windows build tested on the other person's computer at the end of every version. If it crashes, it is not graded. |
 | Bonus: an AI trained by us with ML-Agents, with the right information about its environment | A pirate trained with ML-Agents that observes ships in relative, normalised coordinates, justified in the technical design. |
-| Art and sound are valued | We use existing free assets, added at the end on top of a game that already works. |
+| Art and sound are valued | We use existing free assets and simple shapes made for the game, on top of a game that already works. |
 | A story is valued, although the assignment does not require it | A short intro, a warning when the pirate arrives and a closing line, described in [Story](#story). |
 
 ## Deliverables
@@ -189,11 +189,12 @@ All numbers are **starting values** that we will tune by playing. They are not w
 
 ## Visual style
 
-We do not make our own art.
+Simple models and flat colours, so that the ships, their routes and the colour of each island are easy to tell apart.
 
-- **First:** Unity's basic shapes (cubes, cylinders and flat colours), so the game works as soon as possible. The merchant ships are the exception: they already use existing models.
-- **Once it works:** we replace those shapes with existing, free models, textures, sounds and UI.
-- **Source:** Kenney's packs, licensed CC0: they can be used without restrictions. The merchant ships come from the *Watercraft Kit*; for the rest, one option is the *Pirate Kit*. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
+- **Existing models:** the merchant ships, the rocks and part of the ports (piers, containers, buoys and rowing boats) come from Kenney's *Watercraft Kit*.
+- **Made for the game:** the kit has no islands, so the beaches, hills, houses, trees, lighthouses, sandbanks and corals are simple shapes of our own. The water has its own shader and the explosions use Unity's particles.
+- **Still to come:** the pirate and its cannonballs, the sky, the UI and the sound. We will look for existing, free assets first; for the pirate, one option is Kenney's *Pirate Kit*.
+- **Licence:** Kenney's packs are CC0: they can be used without restrictions. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
 - **Animations:** simple ones, such as ships rocking, sinking or firing. Done in code or with the ones that come with the assets.
 
 ## From simple to complex
@@ -202,11 +203,11 @@ We start with something very simple and add difficulty step by step, both to the
 
 | Version | What it adds | Look |
 |---|---|---|
-| 0.1 | Map, ships, routes, collisions, deliveries, ship spawning, score, victory, defeat and play again. No pirate. | Basic shapes |
-| 0.2 | Pirate with a state machine, cannon and cannonballs. Main menu with difficulty, pause and the story. | Basic shapes |
-| 0.3 | Pirate trained with ML-Agents, with Easy and Hard. | Basic shapes |
-| 1.0 | High scores, existing assets, sound and simple animations. This is the version we deliver. | Existing assets |
-| Later | Levels, if there is time. | Existing assets |
+| 0.1 | Map, ships, routes, collisions, deliveries, ship spawning, score, victory, defeat and play again. No pirate. | Final look for the map and the merchant ships |
+| 0.2 | Pirate with a state machine, cannon and cannonballs. Main menu with difficulty, pause and the story. | Basic shapes for the pirate and its cannonballs |
+| 0.3 | Pirate trained with ML-Agents, with Easy and Hard. | The same as in 0.2 |
+| 1.0 | High scores, sound and simple animations. This is the version we deliver. | Final look for everything |
+| Later | Levels, if there is time. | The same as in 1.0 |
 
 The concrete steps of each version are in the [plan](03-plan.md).
 
