@@ -104,7 +104,7 @@ The lines never mention "20 ships" or "3 sunk" on purpose: those numbers are tun
 - Each ship is painted in the colour of its destination island and appears at the departure port of **another** island.
 - Without a route, it sails straight ahead until the player draws one or until it crashes. It never turns around on its own.
 - If it enters the arrival port of its colour, it disappears and counts as delivered, whether or not it was following a route. If it passes through a port of another colour, it does not dock and keeps going.
-- When two ships will collide in less than 1.5 s if nothing changes, both are highlighted in red.
+- When two ships will collide in less than 1.5 s if nothing changes, a red ring appears around each of them.
 
 ### Drawing routes (the core mechanic)
 
@@ -125,6 +125,8 @@ The challenge: with many ships, routes have to cross, especially in the straits.
 | A rock, an island's coast or the reef at the edge | It sinks | 1 sunk |
 | The pirate ship | The merchant ship sinks | 1 sunk |
 | A pirate cannonball | It sinks | 1 sunk |
+
+A merchant ship that sinks disappears at once and leaves a small explosion in its place.
 
 The pirate never sinks. If it hits a rock, a coast or the reef, it slows down and bounces off.
 
@@ -170,7 +172,7 @@ The technical details are in the [technical design](02-technical-design.md).
 
 ## Starting values
 
-All numbers are **starting values** that we will tune by playing. They are not written in the code: they live in data assets (ScriptableObjects), so they can be changed from the Unity inspector.
+All numbers are **starting values** that we will tune by playing. They are not written in the code: they live in data assets (ScriptableObjects) or in a prefab, so they can be changed from the Unity inspector.
 
 | What | Starting value | Where it is tuned |
 |---|---|---|
@@ -179,7 +181,7 @@ All numbers are **starting values** that we will tune by playing. They are not w
 | First ship | 3 s after the match starts | `SpawnConfig` |
 | Spawn interval | starts at 8 s, drops 1 s every 30 s, minimum 3 s | `SpawnConfig` |
 | Pirate arrival | at 30 s | `SpawnConfig` |
-| Collision warning | 1.5 s before | `MatchConfig` |
+| Collision warning | 1.5 s before | `MerchantShip` prefab |
 | Score | 100 per delivery; bonus of 5 per second under 360 s | `MatchConfig` |
 | High scores kept | 5 | `MatchConfig` |
 | Merchant ship speed | slow 1, normal 1.5, fast 2.2 | one `ShipType` per type |
@@ -223,6 +225,6 @@ Until something else is decided, the "For now" column applies.
 
 | Question | For now |
 |---|---|
-| Does a crash between two merchant ships count as 2 sunk or as 1? | It counts as 2, as in the original idea. It can be changed in `MatchConfig`. |
+| Does a crash between two merchant ships count as 2 sunk or as 1? | It counts as 2, as in the original idea. |
 | Do we write automated tests for the pure logic (routes, spawning rate, score, high scores)? | Optional: we decide when version 0.1 is finished. |
 | How much time do we have? | Until 10 January. The [plan](03-plan.md#schedule) has the latest date for each version and the priority order if time runs short. |

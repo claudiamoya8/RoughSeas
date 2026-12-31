@@ -118,6 +118,14 @@ namespace RoughSeas.Ships
             {
                 Dock();
             }
+            else if (other.TryGetComponent(out Hazard _))
+            {
+                Sink(SinkCause.Hazard);
+            }
+            else if (other.TryGetComponent(out MerchantShip _))
+            {
+                Sink(SinkCause.ShipCollision);
+            }
         }
 
         private bool IsDestination(Port port)
