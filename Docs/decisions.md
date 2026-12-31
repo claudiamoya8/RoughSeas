@@ -2,6 +2,10 @@
 
 Log of what we decide, with dates. Whoever implements a decision logs it here in their PR. Newest first; if a decision changes an earlier one, the newest wins.
 
+## 2026-12-30
+
+- **First scene of the build** (task T14): until there is a main menu (T21), the game opens directly in `Game`. `MainMenu` is still empty, so it is turned off in the build list.
+
 ## 2026-12-29
 
 - **Screens of the match** (task T13): the HUD, the pause screen and the end screen are one prefab, `MatchUI`. The match can also be started again from the pause screen.
