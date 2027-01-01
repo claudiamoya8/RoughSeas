@@ -2,6 +2,17 @@
 
 Log of what we decide, with dates. Whoever implements a decision logs it here in their PR. Newest first; if a decision changes an earlier one, the newest wins.
 
+## 2027-01-01
+
+- **T21 in two parts:** the main menu and `GameSession` go first, because they only need the match. `PirateSpawner` goes in a second PR, once the pirate exists (T18). Until then, Easy and Hard play the same.
+- **First scene of the build** (task T21): the game opens in `MainMenu`. This changes the entry of 30 December.
+- **Sea behind the menu** (task T21): `MainMenu` repeats the map, the water, the camera and the light of `Game`, so when a match starts only the menu disappears. The map and the materials are shared, but if the camera or the light change in `Game`, they have to change here too.
+- **`GameSession`** (task T21) is a plain C# class, not a component. It needs nothing from a scene, and this way there are never two of them after going back to the menu.
+- **`TextButton`** (task T21): every button with text is a copy of this prefab, also the ones `MatchUI` already had. T29 will only have to change their look and add their sound there.
+- **High scores in the menu** (task T21): their button comes with them, in T27, so there is never a button that does nothing.
+- **Animations:** Rodrigo makes the ones of the ships and the pirate (T28) and Claudia the ones of the map and the menus (T29). The assignment would like the characters to be animated, and no task had it.
+- **Merging:** whoever reviews a PR approves it and merges it. Before, whoever opened it did.
+
 ## 2026-12-30
 
 - **First scene of the build** (task T14): until there is a main menu (T21), the game opens directly in `Game`. `MainMenu` is still empty, so it is turned off in the build list.

@@ -134,7 +134,7 @@ Downwards: method calls.   Upwards: events.
 | `HighScoreTable` | The 5 best scores, sorted. Plain C#. |
 | `HighScoreEntry` | Struct for one high score: score, result, difficulty and date. |
 | `HighScoreStorage` | Saves and loads the high scores as JSON in `Application.persistentDataPath`. |
-| `GameSession` | The game's only Singleton. It keeps the chosen difficulty when going from the menu to the match, and remembers whether the intro has already been shown, so playing again does not repeat it. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, it creates itself with Easy difficulty. |
+| `GameSession` | The game's only Singleton: a plain C# class with a private constructor, which `GetInstance()` creates the first time it is needed. It keeps the chosen difficulty when going from the menu to the match, and remembers whether the intro has already been shown, so playing again does not repeat it. `StartMatch(Difficulty difficulty)` stores it and loads the `Game` scene. If `Game` is opened directly in the editor, the difficulty is Easy. |
 | `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, score and number of high scores. |
 | `DialogueLine` | Serializable struct with one line of the story: who speaks and what they say. |
 | `Dialogue` | ScriptableObject with a list of `DialogueLine` and the seconds each line stays before moving on by itself (0 means it waits for a click). |
@@ -142,7 +142,7 @@ Downwards: method calls.   Upwards: events.
 
 ### UI
 
-`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `HudView`, `PauseMenuView` and `EndScreenView` are together in the `MatchUI` prefab: each scene gives them its `GameManager` and, to `HudView`, also its `MatchStats`. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`.
+`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `MainMenuView` is in the `MainMenuUI` prefab and only calls `GameSession`. `HudView`, `PauseMenuView` and `EndScreenView` are together in the `MatchUI` prefab: each scene gives them its `GameManager` and, to `HudView`, also its `MatchStats`. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`. Every button with text is a copy of the `TextButton` prefab or of its yellow variant, `TextButton_Main`, so the look of all of them changes in one place.
 
 ### Training
 
@@ -306,7 +306,7 @@ public abstract class PirateState
 
 ## 6. A match, step by step
 
-Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats` and `GameManager`), `RouteDrawer`, `MatchUI` and the event system.
+Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats` and `GameManager`), `RouteDrawer`, `MatchUI` and the event system. The `MainMenu` scene repeats that map, water, camera and light, so only the menu disappears when a match starts. On top it has `MainMenuUI` and its own event system.
 
 1. In `MainMenu` you choose the difficulty. `GameSession.StartMatch(difficulty)` stores it and loads the `Game` scene.
 2. `GameManager` enters `IntroState`, which stops time while `StoryDirector` plays the intro. When it ends or the player skips it, `GameManager` switches to `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`. If the intro has already been shown, the match goes straight to `PlayingState`.
@@ -393,7 +393,7 @@ RoughSeas/Assets/
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.
-- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `Explosion` (what is seen when a merchant ship sinks), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and the UI prefabs.
+- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `Explosion` (what is seen when a merchant ship sinks), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and, for the UI, `MainMenuUI`, `MatchUI`, `TextButton` and `TextButton_Main`.
 
 ## 10. Technical decisions
 
