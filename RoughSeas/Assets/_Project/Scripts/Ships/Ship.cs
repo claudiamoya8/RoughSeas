@@ -16,7 +16,7 @@ namespace RoughSeas.Ships
 
         public Vector3 GetVelocity()
         {
-            return Heading * CurrentSpeed;
+            return Heading * CurrentSpeed + GetDrift();
         }
 
         protected abstract Vector3 GetDesiredHeading();
@@ -27,12 +27,20 @@ namespace RoughSeas.Ships
         /// </summary>
         protected abstract float GetTurnRate();
 
+        /// <summary>
+        /// Movement on top of sailing forwards, such as bouncing off a rock.
+        /// </summary>
+        protected virtual Vector3 GetDrift()
+        {
+            return Vector3.zero;
+        }
+
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
         }
 
-        private void FixedUpdate()
+        protected virtual void FixedUpdate()
         {
             Move(Time.fixedDeltaTime);
         }
@@ -45,8 +53,10 @@ namespace RoughSeas.Ships
             Quaternion rotation = Quaternion.RotateTowards(body.rotation, desiredRotation, GetTurnRate() * deltaTime);
             CurrentSpeed = GetTargetSpeed();
 
+            Vector3 velocity = rotation * Vector3.forward * CurrentSpeed + GetDrift();
+
             body.MoveRotation(rotation);
-            body.MovePosition(body.position + rotation * Vector3.forward * (CurrentSpeed * deltaTime));
+            body.MovePosition(body.position + velocity * deltaTime);
         }
     }
 }
