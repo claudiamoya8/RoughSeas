@@ -91,7 +91,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T18 | Milestone F. `PirateShip`, `IPirateController`, `PirateAction` and `PirateConfig`: a pirate that moves with a test brain | Rodrigo | T07 |
 | T19 | Milestone F. `Cannon` and `Cannonball` with a pool: predictive aiming, short range and reload | Rodrigo | T11, T18 |
 | T20 | Milestone F. `StateMachinePirateController`: patrol, chase and attack | Rodrigo | T19 |
-| T21 | Milestone F. `PirateSpawner` (at 30 s and depending on the difficulty), `GameSession` and a simple main menu with Easy and Hard | Claudia | T12, T18 |
+| T21 | Milestone F. `GameSession` and a simple main menu with Easy and Hard (done). `PirateSpawner` (at 30 s and depending on the difficulty), in a second PR after T18 | Claudia | T12, T18 |
 | T35 | Milestone F. Story: `DialogueLine`, `Dialogue`, `StoryDirector` and `IntroState` in `Core`, `DialogueView` in `UI`, and the dialogue assets (intro, pirate arrival, victory and defeat) | Claudia | T12, T21 |
 | T22 | Build of 0.2, tested on the other person's computer | Both | T20, T21, T35 |
 
@@ -109,8 +109,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
 | T27 | Milestone H. High scores: `HighScoreTable`, `HighScoreStorage` and their screen | Claudia | T12 |
-| T28 | Milestone H. Existing assets for the pirate, cannonballs and effects | Rodrigo | T10, T20 |
-| T29 | Milestone H. Look of the map: islands, rocks, reef and water (done, by Rodrigo). Existing assets for the sky and UI, and sound | Claudia | T13 |
+| T28 | Milestone H. Existing assets for the pirate, cannonballs and effects, and the animations of the ships and the pirate | Rodrigo | T10, T20 |
+| T29 | Milestone H. Look of the map: islands, rocks, reef and water (done, by Rodrigo). Existing assets for the sky and UI, the animations of the map and the menus, and sound | Claudia | T13 |
 | T30 | Final build tested on both computers | Both | Everything above |
 
 ### Deliverable 2

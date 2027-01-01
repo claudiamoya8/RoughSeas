@@ -103,7 +103,7 @@ Rodrigo makes the requested changes in a new commit whose message says what chan
 
 ### 9. Merge
 
-Once approved, whoever opened the PR clicks **Squash and merge** at the bottom of the PR page, checks that the commit title is the PR title and clicks **Confirm squash and merge**. Do not click **Delete branch**: merged branches stay on GitHub, so each person's work can still be seen. A merged branch is never used again, because after *Squash and merge* its commits are not in `main`: the next task starts from a new branch.
+Once it is approved, the reviewer clicks **Squash and merge** at the bottom of the PR page, checks that the commit title is the PR title and clicks **Confirm squash and merge**. Do not click **Delete branch**: merged branches stay on GitHub, so each person's work can still be seen. A merged branch is never used again, because after *Squash and merge* its commits are not in `main`: the next task starts from a new branch.
 
 ### 10. Stay up to date
 
