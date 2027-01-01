@@ -88,7 +88,7 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `Ship` | Abstract class with what merchant ships and the pirate have in common: movement on the water with limited turning. Its `FixedUpdate` moves the ship, and each subclass decides where to go and how fast by overriding `GetDesiredHeading()` and `GetTargetSpeed()`. |
+| `Ship` | Abstract class with what merchant ships and the pirate have in common: movement on the water with limited turning. Its `FixedUpdate` moves the ship, and each subclass decides where to go and how fast by overriding `GetDesiredHeading()` and `GetTargetSpeed()`. With `GetDrift()`, a subclass can add a movement that does not come from sailing, such as a bounce. |
 | `MerchantShip : Ship, IPoolable, IRouteFollower` | The merchant ship. It knows its `ShipType`, its destination colour and its route. With a route, it follows it; without one, it sails straight. It docks with `Dock()` when it enters the port of its colour and sinks with `Sink(SinkCause cause)`. In both cases it deactivates itself and then raises its event, `OnDelivered` or `OnSunk`, only once. |
 | `ShipType` | ScriptableObject with what all ships of one type share: name, speed, turn rate, size and model. There are three assets: slow, normal and fast. |
 | `SinkCause` | Enumeration: `ShipCollision`, `Hazard`, `Pirate`, `Cannonball`. |
@@ -99,12 +99,13 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `PirateShip : Ship` | The pirate ship. Every step it asks its `IPirateController` for a `PirateAction` and applies it. It does not sink: with obstacles it slows down and bounces off. It raises `OnRammedShip` and `OnHitObstacle`. |
+| `PirateShip : Ship` | The pirate ship. Every step it asks its `IPirateController` for a `PirateAction` and applies it. It sinks the merchant ships it touches. It does not sink: an obstacle slows it down and pushes it away and, while it bounces, it does not obey its brain. It raises `OnRammedShip` and `OnHitObstacle`. Without a brain, it does not move. |
 | `IPirateController` | Interface of the pirate's "brain": `PirateAction DecideAction(PirateShip ship)`. |
 | `PirateAction` | Struct with one step's decision: `Turn` (`TurnInput.Left`, `Straight`, `Right`), `Throttle` (`ThrottleInput.SlowDown`, `Keep`, `SpeedUp`) and `Fire` (`bool`). |
 | `Cannon` | The cannon. `IsLoaded` says whether it is loaded. `TryFire()` looks for the nearest merchant ship in range, predicts where it will be and fires a cannonball from the pool. It raises `OnShotResolved(bool hit)` when the cannonball hits or is lost. |
 | `Cannonball : MonoBehaviour, IPoolable` | The cannonball: it travels in a straight line and, if it touches a merchant ship, sinks it. |
-| `PirateConfig` | ScriptableObject with the pirate's numbers: speeds, turn rate, range, reload time, cannonball speed and detection radius. |
+| `PirateConfig` | ScriptableObject with the pirate's numbers: speeds, acceleration, turn rate and bounce. The cannon (T19) and the state machine (T20) add theirs: range, reload time, cannonball speed and detection radius. |
+| `KeyboardPirateController : MonoBehaviour, IPirateController` | A brain for testing the pirate by hand, with the arrow keys. Only `Sandbox_Rodrigo` uses it, until the state machine replaces it in T20. |
 | `StateMachinePirateController : MonoBehaviour, IPirateController` | The state-machine brain (State pattern). States: `PatrolState`, `ChaseState` and `AttackState`, which inherit from `PirateState`. |
 
 ### AI
@@ -368,7 +369,7 @@ They are in `Assets/_Project/Data/`.
 | `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), score and number of high scores |
 | `SpawnConfig` | `SpawnConfig` | Spawn rate, pirate arrival and the pirate prefab for each difficulty |
 | `ShipType_Slow`, `ShipType_Normal`, `ShipType_Fast` | `ShipType` | Name, speed, turn rate, size and model |
-| `PirateConfig` | `PirateConfig` | Speeds, turn rate, cannon range and reload time, cannonball speed and detection radius |
+| `PirateConfig` | `PirateConfig` | Speeds, acceleration, turn rate and bounce; later, cannon range and reload time, cannonball speed and detection radius |
 | `Dialogue_Intro`, `Dialogue_PirateArrival`, `Dialogue_Victory`, `Dialogue_Defeat` | `Dialogue` | The lines of each conversation and how long they stay |
 | `IslandPalette_*` | `IslandPalette` | The material for each island colour. There is one asset for each kind of thing we paint, such as `IslandPalette_Islands` |
 
@@ -393,7 +394,7 @@ RoughSeas/Assets/
 ```
 
 - **Scenes:** `MainMenu`, `Game` and `Training`, plus a test scene for each of us in `Sandbox/`.
-- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `Explosion` (what is seen when a merchant ship sinks), `RouteDrawer` (each scene gives it its camera), `PirateShip_Easy`, `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and, for the UI, `MainMenuUI`, `MatchUI`, `TextButton` and `TextButton_Main`.
+- **Main prefabs:** `MerchantShip` (a single one; the factory applies the `ShipType`), `ShipModel_Slow`, `ShipModel_Normal` and `ShipModel_Fast` (what each type looks like), `Explosion` (what is seen when a merchant ship sinks), `RouteDrawer` (each scene gives it its camera), `PirateShip` (without a brain) and its two versions with one, `PirateShip_Easy` and `PirateShip_Hard`, `Cannonball`, `Map` (the islands, the rocks and the reef, so the training scene can repeat it), `Island`, `Port_Departure`, `Port_Arrival`, `Rock` and, for the UI, `MainMenuUI`, `MatchUI`, `TextButton` and `TextButton_Main`.
 
 ## 10. Technical decisions
 
