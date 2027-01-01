@@ -30,6 +30,9 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **`CollisionWarning`** (task T10) closes the dependency left open on 28 December. The warning time is a field of this component, in the `MerchantShip` prefab, and leaves `MatchConfig`. The component works on its own, so `MerchantShip` does not have the `warning` field of the class diagram.
 - **The warning is a red ring** around the ship (task T10), because painting the ship red would not be noticed on the red ones.
 - **A merchant ship that sinks leaves an explosion** (task T10). `SinkEffect`, a component of the `MerchantShip` prefab, listens to `OnSunk` and creates the `Explosion` prefab. It is made with Unity's particles, without downloaded assets, and it ignores `Time.timeScale`, so it does not stay frozen when the match ends with that ship. T28 keeps the effects of the pirate and the cannonballs.
+- **Look of the map** (task T29): the islands have a beach, grass, a village, trees and a lighthouse. The roofs, the lighthouse, the cargo, the buoys and the arrival port take the colour of the island. The edge of the map is a reef with sandbanks, palm trees, rocks and coral, and the sea gets darker outside it. The rocks, the piers, the containers, the buoys and the rowing boats come from Kenney's *Watercraft Kit*, like the ships; the rest are simple shapes made for the game, because the kit has nothing similar. This replaces the basic shapes of T06 and changes the entry of 18 November about art.
+- **Rocks** (task T29): each rock collides with its own outline instead of a box, so a ship does not sink by touching an empty corner. The straits keep their width.
+- **Sea** (task T29): it has its own shader, `Rough Seas/Water`, with small waves and the shadows of the islands and the ships.
 
 ## 2026-12-28
 

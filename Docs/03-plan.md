@@ -13,7 +13,7 @@ Each of us owns some modules of the [technical design](02-technical-design.md). 
 | Shared parts | Creates `Common` and the Input Actions (task T05) | Programs `ObjectPool<T>` in `Common` (task T11) |
 | Scenes | `Sandbox_Rodrigo` | `Game`, `MainMenu`, `Training` and `Sandbox_Claudia` |
 | ML-Agents | The agent, its rewards, the `.yaml` and the training runs | The training scene |
-| Visual assets | Ships, pirate, cannonballs and effects | Islands, water, sky, UI and sound |
+| Visual assets | Ships, map, pirate, cannonballs and effects | Sky, UI and sound |
 | Deliverable 1 | Reviews the description and uploads the class diagram | Project description, class diagram and building the zip |
 | GitHub | Uploads the documentation in the first PR | Created the repository and owns it |
 
@@ -110,7 +110,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 |---|---|---|---|
 | T27 | Milestone H. High scores: `HighScoreTable`, `HighScoreStorage` and their screen | Claudia | T12 |
 | T28 | Milestone H. Existing assets for the pirate, cannonballs and effects | Rodrigo | T10, T20 |
-| T29 | Milestone H. Existing assets for islands, water, sky and UI, and sound | Claudia | T13 |
+| T29 | Milestone H. Look of the map: islands, rocks, reef and water (done, by Rodrigo). Existing assets for the sky and UI, and sound | Claudia | T13 |
 | T30 | Final build tested on both computers | Both | Everything above |
 
 ### Deliverable 2
