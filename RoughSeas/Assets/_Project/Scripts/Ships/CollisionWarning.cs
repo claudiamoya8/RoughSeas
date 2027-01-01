@@ -19,6 +19,7 @@ namespace RoughSeas.Ships
 
         private MerchantShip ship;
         private Collider hull;
+        private float highlightedUntil;
 
         private void Awake()
         {
@@ -28,12 +29,19 @@ namespace RoughSeas.Ships
 
         private void OnDisable()
         {
+            highlightedUntil = 0f;
             SetHighlighted(false);
         }
 
         private void FixedUpdate()
         {
-            SetHighlighted(IsCollisionClose());
+            if (IsCollisionClose())
+            {
+                // When two ships only just touch, some checks miss it, and the ring would blink.
+                highlightedUntil = Time.time + warningTime / Samples;
+            }
+
+            SetHighlighted(Time.time < highlightedUntil);
         }
 
         private bool IsCollisionClose()

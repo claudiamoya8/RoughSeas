@@ -13,6 +13,12 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Animations:** Rodrigo makes the ones of the ships and the pirate (T28) and Claudia the ones of the map and the menus (T29). The assignment would like the characters to be animated, and no task had it.
 - **Merging:** whoever reviews a PR approves it and merges it. Before, whoever opened it did.
 
+## 2026-12-31
+
+- **Pirate ship** (task T18): its top speed is 1.8, so it catches the slow and the normal merchant ships, but not the fast ones. At full speed it needs almost twice as much room to turn as any merchant ship, so that a ship can escape by changing course at the last moment. It never stops: its slowest speed is 0.5.
+- **Bounce** (task T18): an obstacle pushes the pirate away for half a second, and during that time it does not obey its brain. It is pushed towards the way out, not simply backwards, because its stern can also hit something while it turns. `Ship` has a new method for this, `GetDrift()`, which is not in the class diagram.
+- **Look of the pirate** (task T18): for now it is the sailing boat of the *Watercraft Kit*, larger and painted black. T28 keeps its final model.
+
 ## 2026-12-30
 
 - **First scene of the build** (task T14): until there is a main menu (T21), the game opens directly in `Game`. `MainMenu` is still empty, so it is turned off in the build list.

@@ -128,7 +128,7 @@ The challenge: with many ships, routes have to cross, especially in the straits.
 
 A merchant ship that sinks disappears at once and leaves a small explosion in its place.
 
-The pirate never sinks. If it hits a rock, a coast or the reef, it slows down and bounces off.
+The pirate never sinks. If it hits a rock, a coast or the reef, it slows down and bounces off: for half a second it cannot steer.
 
 ### The pirate ship
 
@@ -185,6 +185,7 @@ All numbers are **starting values** that we will tune by playing. They are not w
 | Score | 100 per delivery; bonus of 5 per second under 360 s | `MatchConfig` |
 | High scores kept | 5 | `MatchConfig` |
 | Merchant ship speed | slow 1, normal 1.5, fast 2.2 | one `ShipType` per type |
+| Pirate ship speed | from 0.5 to 1.8, gaining or losing 1 per second; it never stops | `PirateConfig` |
 | Pirate cannon | range 3, reload 3 s, cannonball at 6 units/s | `PirateConfig` |
 
 ## Visual style
@@ -193,7 +194,7 @@ Simple models and flat colours, so that the ships, their routes and the colour o
 
 - **Existing models:** the merchant ships, the rocks and part of the ports (piers, containers, buoys and rowing boats) come from Kenney's *Watercraft Kit*.
 - **Made for the game:** the kit has no islands, so the beaches, hills, houses, trees, lighthouses, sandbanks and corals are simple shapes of our own. The water has its own shader and the explosions use Unity's particles.
-- **Still to come:** the pirate and its cannonballs, the sky, the UI and the sound. We will look for existing, free assets first; for the pirate, one option is Kenney's *Pirate Kit*.
+- **Still to come:** the cannonballs, the sky, the UI, the sound and the final look of the pirate, which for now is the kit's sailing boat painted black. We will look for existing, free assets first; for the pirate, one option is Kenney's *Pirate Kit*.
 - **Licence:** Kenney's packs are CC0: they can be used without restrictions. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
 - **Animations:** simple ones, such as ships rocking, sinking or firing. Done in code or with the ones that come with the assets.
 

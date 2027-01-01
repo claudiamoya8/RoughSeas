@@ -74,7 +74,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T11 | Milestone D. `ObjectPool<T>`, `SpawnConfig`, `ShipFactory` and `SpawnScheduler`: rate from 8 to 3 s, only from free ports (done) | Claudia | T05 |
 | T12 | Milestone E. `MatchConfig`, `GameManager` with its states, `MatchStats`, score, pause with Esc, victory, defeat and play again (done) | Claudia | T11 |
 | T13 | Milestone E. HUD, pause screen and end screen (uGUI) (done) | Claudia | T12 |
-| T14 | The `Game` scene with everything together, and a Windows build of 0.1, tested on the other person's computer | Both | T08 to T13 |
+| T14 | The `Game` scene with everything together, and a Windows build of 0.1, tested on the other person's computer (done) | Both | T08 to T13 |
 
 ### Deliverable 1
 
@@ -88,7 +88,7 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 
 | Code | Task | Owner | Depends on |
 |---|---|---|---|
-| T18 | Milestone F. `PirateShip`, `IPirateController`, `PirateAction` and `PirateConfig`: a pirate that moves with a test brain | Rodrigo | T07 |
+| T18 | Milestone F. `PirateShip`, `IPirateController`, `PirateAction` and `PirateConfig`: a pirate that moves with a test brain (done) | Rodrigo | T07 |
 | T19 | Milestone F. `Cannon` and `Cannonball` with a pool: predictive aiming, short range and reload | Rodrigo | T11, T18 |
 | T20 | Milestone F. `StateMachinePirateController`: patrol, chase and attack | Rodrigo | T19 |
 | T21 | Milestone F. `GameSession` and a simple main menu with Easy and Hard (done). `PirateSpawner` (at 30 s and depending on the difficulty), in a second PR after T18 | Claudia | T12, T18 |
