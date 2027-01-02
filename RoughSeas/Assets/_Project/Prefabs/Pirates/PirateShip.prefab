@@ -33,6 +33,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 797711066152654623}
+  - {fileID: 5503732925464535982}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &5601053069889546619
@@ -97,6 +98,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RoughSeas.Pirates.PirateShip
   config: {fileID: 11400000, guid: ca932d3837822d44e99328d5811f47d5, type: 2}
   hull: {fileID: 2534201371240638846}
+  cannon: {fileID: 5842626097357195679}
+--- !u!1 &8036344462771404074
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5503732925464535982}
+  - component: {fileID: 5842626097357195679}
+  m_Layer: 0
+  m_Name: Cannon
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5503732925464535982
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8036344462771404074}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5584764797931021869}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5842626097357195679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8036344462771404074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e44af28d6ae948e47a9c188ddf6c65ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoughSeas.Pirates.Cannon
+  config: {fileID: 11400000, guid: ca932d3837822d44e99328d5811f47d5, type: 2}
+  ballPrefab: {fileID: 6662714124361120325, guid: 2dbcb40bf58402a47a4bcad69b666521, type: 3}
+  shipLayers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &907669395257438452
 PrefabInstance:
   m_ObjectHideFlags: 0

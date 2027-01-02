@@ -12,6 +12,7 @@ namespace RoughSeas.Pirates
     {
         [SerializeField] private PirateConfig config;
         [SerializeField] private Collider hull;
+        [SerializeField] private Cannon cannon;
 
         private IPirateController brain;
         private PirateAction action;
@@ -34,6 +35,11 @@ namespace RoughSeas.Pirates
                 action = brain.DecideAction(this);
                 bounceTimeLeft = Mathf.Max(0f, bounceTimeLeft - Time.fixedDeltaTime);
                 base.FixedUpdate();
+
+                if (action.Fire)
+                {
+                    cannon.TryFire();
+                }
             }
         }
 
@@ -102,7 +108,7 @@ namespace RoughSeas.Pirates
         }
 
         /// <summary>
-        /// While it bounces off something, the pirate does not obey its brain.
+        /// While it bounces off something, the pirate cannot steer.
         /// </summary>
         private bool IsBouncing()
         {
