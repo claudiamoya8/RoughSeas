@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebbf27bcb970e234b9f83cb2bf4e2249, type: 3}
+  m_Name: Dialogue_Intro
+  m_EditorClassIdentifier: Assembly-CSharp::RoughSeas.Core.Dialogue
+  secondsPerLine: 0
+  lines:
+  - speaker: Bruno
+    text: So you are the new harbour pilot. You picked a rough week to start.
+  - speaker: Nora
+    text: How rough?
+  - speaker: Bruno
+    text: The storm cut the islands off. Red has the medicine, Blue has the grain and Yellow has the coal. None of them will get through the winter alone.
+  - speaker: Nora
+    text: Then the ships have to sail.
+  - speaker: Bruno
+    text: Their captains do not know these straits. Draw them a route and they will follow it.
+  - speaker: Bruno
+    text: Every ship carries the colour of the island that is waiting for it. Keep them off the rocks and away from each other.
+  - speaker: Nora
+    text: What happened to the pilot before me?
+  - speaker: Bruno
+    text: Captain Morrow. He stopped guiding ships and started sinking them. If you see a black sail, keep everyone away from it.
