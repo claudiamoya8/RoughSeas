@@ -119,9 +119,9 @@ Downwards: method calls.   Upwards: events.
 | Class | What it is |
 |---|---|
 | `ShipFactory` | Merchant ship factory. `Create(ShipType type, Port departure, IslandColor destination)` takes a ship from the pool, applies its type and destination, places it at the port and raises `OnShipSpawned`. When the ship is delivered or sinks, it returns it to the pool. |
-| `SpawnConfig` | ScriptableObject with the spawning numbers: `firstShipDelay` (3 s), `firstSpawnInterval` (8 s), `intervalDrop` (1 s), `intervalDropPeriod` (how often the interval drops, 30 s), `minSpawnInterval` (3 s), `pirateArrivalTime` (30 s) and `piratePrefabs` (one for each difficulty). It lives here and not in `MatchConfig` so that `Spawning` does not depend on `Core`. |
+| `SpawnConfig` | ScriptableObject with the spawning numbers: `firstShipDelay` (3 s), `firstSpawnInterval` (8 s), `intervalDrop` (1 s), `intervalDropPeriod` (how often the interval drops, 30 s), `minSpawnInterval` (3 s), `pirateArrivalTime` (30 s), `pirateClearRadius` (how far every ship has to be when the pirate appears, 4 units) and the pirate prefab for each difficulty, `easyPirate` and `hardPirate`. It lives here and not in `MatchConfig` so that `Spawning` does not depend on `Core`. |
 | `SpawnScheduler` | Decides when and where each ship appears: the rate from `SpawnConfig` (from 8 s down to 3 s), a random free departure port, a random type and a destination different from the departure island. It has `Begin()` and `Stop()`. |
-| `PirateSpawner` | When the time in `SpawnConfig` comes (30 s), it creates the pirate from the prefab of the chosen difficulty. It has `Begin(Difficulty difficulty)`, `Stop()` and the `OnPirateSpawned` event. |
+| `PirateSpawner` | When the time in `SpawnConfig` comes (30 s), it creates the pirate from the prefab of the chosen difficulty, always at the same point. If there is a ship too close, it waits until it moves away. It has `Begin(Difficulty difficulty)`, `Stop()` and the `OnPirateSpawned` event. |
 
 ### Core
 
@@ -139,7 +139,7 @@ Downwards: method calls.   Upwards: events.
 | `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, score and number of high scores. |
 | `DialogueLine` | Serializable struct with one line of the story: who speaks and what they say. |
 | `Dialogue` | ScriptableObject with a list of `DialogueLine` and the seconds each line stays before moving on by itself (0 means it waits for a click). |
-| `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro and `PlayEnding(bool won)` the closing line, `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. It knows neither `GameManager` nor the screen. |
+| `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro and `PlayEnding(bool won)` the closing line. The pirate's arrival starts when `PirateSpawner` raises `OnPirateSpawned`. `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. It knows neither `GameManager` nor the screen. |
 
 ### UI
 
@@ -307,7 +307,7 @@ public abstract class PirateState
 
 ## 6. A match, step by step
 
-Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats`, `GameManager` and `StoryDirector`), `RouteDrawer`, `MatchUI` and the event system. The `MainMenu` scene repeats that map, water, camera and light, so only the menu disappears when a match starts. On top it has `MainMenuUI` and its own event system.
+Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory`, `SpawnScheduler` and `PirateSpawner`, with the point where the pirate appears), `Match` (`MatchStats`, `GameManager` and `StoryDirector`), `RouteDrawer`, `MatchUI` and the event system. The `MainMenu` scene repeats that map, water, camera and light, so only the menu disappears when a match starts. On top it has `MainMenuUI` and its own event system.
 
 1. In `MainMenu` you choose the difficulty. `GameSession.StartMatch(difficulty)` stores it and loads the `Game` scene.
 2. `GameManager` enters `IntroState`, which stops time while `StoryDirector` plays the intro. When it ends or the player skips it, `GameManager` switches to `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`. If the intro has already been shown, the match goes straight to `PlayingState`.
@@ -415,7 +415,7 @@ RoughSeas/Assets/
 ## 11. Ready for levels
 
 - **`LevelConfig`:** each level will have its own map scene, number of pirates, spawn rate and target.
-- **Several pirates:** `PirateSpawner` is designed to create more than one.
+- **Several pirates:** each `PirateSpawner` brings one, at its own point and time. For more, `GameManager` would start a list of them instead of a single one.
 - **Other maps:** the agent observes in relative coordinates, so its model can work on them. To help it generalise, the training scene can vary the rocks and straits.
 
 ## 12. Code conventions

@@ -15,6 +15,7 @@ namespace RoughSeas.Core
 
         [SerializeField] private MatchStats stats;
         [SerializeField] private SpawnScheduler scheduler;
+        [SerializeField] private PirateSpawner pirateSpawner;
         [SerializeField] private StoryDirector story;
         [SerializeField] private InputActionReference pauseAction;
 
@@ -108,11 +109,13 @@ namespace RoughSeas.Core
         public void StartSpawners()
         {
             scheduler.Begin();
+            pirateSpawner.Begin(GameSession.GetInstance().Difficulty);
         }
 
         public void StopSpawners()
         {
             scheduler.Stop();
+            pirateSpawner.Stop();
         }
 
         public void FinishMatch(MatchResult result)
