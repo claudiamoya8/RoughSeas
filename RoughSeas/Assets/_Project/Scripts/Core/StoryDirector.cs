@@ -1,15 +1,22 @@
 using System;
+using RoughSeas.Pirates;
+using RoughSeas.Spawning;
 using UnityEngine;
 
 namespace RoughSeas.Core
 {
     /// <summary>
     /// Tells the story: it decides which dialogue is shown and moves from one line to the next.
-    /// It knows neither the match nor the screen. The match asks it for a dialogue, and it announces each line with events.
+    /// The match asks it for the intro and the closing line, and the spawner tells it when the pirate arrives.
+    /// It knows neither the match nor the screen: it announces each line with events.
     /// </summary>
     public class StoryDirector : MonoBehaviour
     {
+        [SerializeField] private PirateSpawner pirateSpawner;
+
+        [Header("Dialogues")]
         [SerializeField] private Dialogue intro;
+        [SerializeField] private Dialogue pirateArrival;
         [SerializeField] private Dialogue victory;
         [SerializeField] private Dialogue defeat;
 
@@ -20,6 +27,16 @@ namespace RoughSeas.Core
         public event Action<Dialogue> OnDialogueStarted;
         public event Action<DialogueLine> OnLineChanged;
         public event Action OnDialogueFinished;
+
+        private void OnEnable()
+        {
+            pirateSpawner.OnPirateSpawned += HandlePirateSpawned;
+        }
+
+        private void OnDisable()
+        {
+            pirateSpawner.OnPirateSpawned -= HandlePirateSpawned;
+        }
 
         private void Update()
         {
@@ -79,6 +96,11 @@ namespace RoughSeas.Core
 
             current = null;
             OnDialogueFinished?.Invoke();
+        }
+
+        private void HandlePirateSpawned(PirateShip pirate)
+        {
+            Play(pirateArrival);
         }
 
         private void Play(Dialogue dialogue)
