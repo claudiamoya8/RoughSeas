@@ -17,3 +17,7 @@ MonoBehaviour:
   intervalDrop: 1
   intervalDropPeriod: 30
   minSpawnInterval: 3
+  pirateArrivalTime: 30
+  pirateClearRadius: 4
+  easyPirate: {fileID: 8123181334273430143, guid: 20362794e77514a45934af923f811404, type: 3}
+  hardPirate: {fileID: 8123181334273430143, guid: 20362794e77514a45934af923f811404, type: 3}
