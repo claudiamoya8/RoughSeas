@@ -91,8 +91,8 @@ The tasks at the top unblock the ones below: do not start a task until the tasks
 | T18 | Milestone F. `PirateShip`, `IPirateController`, `PirateAction` and `PirateConfig`: a pirate that moves with a test brain (done) | Rodrigo | T07 |
 | T19 | Milestone F. `Cannon` and `Cannonball` with a pool: predictive aiming, short range and reload | Rodrigo | T11, T18 |
 | T20 | Milestone F. `StateMachinePirateController`: patrol, chase and attack | Rodrigo | T19 |
-| T21 | Milestone F. `GameSession` and a simple main menu with Easy and Hard (done). `PirateSpawner` (at 30 s and depending on the difficulty), in a second PR after T18 | Claudia | T12, T18 |
-| T35 | Milestone F. Story: `DialogueLine`, `Dialogue`, `StoryDirector` and `IntroState` in `Core`, `DialogueView` in `UI`, and the dialogue assets (intro, pirate arrival, victory and defeat) | Claudia | T12, T21 |
+| T21 | Milestone F. `GameSession` and a simple main menu with Easy and Hard (done). `PirateSpawner` (at 30 s and depending on the difficulty) and the dialogue that announces the pirate, in a second PR after T18 | Claudia | T12, T18 |
+| T35 | Milestone F. Story: `DialogueLine`, `Dialogue`, `StoryDirector` and `IntroState` in `Core`, `DialogueView` in `UI`, and the dialogue assets of the intro, victory and defeat (done). The one of the pirate's arrival goes in the second PR of T21 | Claudia | T12, T21 |
 | T22 | Build of 0.2, tested on the other person's computer | Both | T20, T21, T35 |
 
 ### Version 0.3: the trained pirate

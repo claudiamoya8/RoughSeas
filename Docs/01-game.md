@@ -29,7 +29,7 @@ A storm has cut the three islands off, and none of them can get through the wint
 
 The story explains why there are three islands, why the ships need routes and who the pirate is. It does not add any rules to the match.
 
-**Intro**, before the first match. The match waits until it ends. Each line advances with a click, and the whole conversation can be skipped. Playing again does not repeat it.
+**Intro**, before the first match. The match waits until it ends. *Next* moves to the next line and *Skip* closes the whole conversation. It is not repeated until the game is opened again.
 
 | Speaker | Line |
 |---|---|
@@ -37,7 +37,8 @@ The story explains why there are three islands, why the ships need routes and wh
 | Nora | How rough? |
 | Bruno | The storm cut the islands off. Red has the medicine, Blue has the grain and Yellow has the coal. None of them will get through the winter alone. |
 | Nora | Then the ships have to sail. |
-| Bruno | Their captains do not know these straits. Draw them a route and they will follow it. Every ship carries the colour of the island that is waiting for it. |
+| Bruno | Their captains do not know these straits. Draw them a route and they will follow it. |
+| Bruno | Every ship carries the colour of the island that is waiting for it. Keep them off the rocks and away from each other. |
 | Nora | What happened to the pilot before me? |
 | Bruno | Captain Morrow. He stopped guiding ships and started sinking them. If you see a black sail, keep everyone away from it. |
 

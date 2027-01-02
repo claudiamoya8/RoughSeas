@@ -12,6 +12,11 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **High scores in the menu** (task T21): their button comes with them, in T27, so there is never a button that does nothing.
 - **Animations:** Rodrigo makes the ones of the ships and the pirate (T28) and Claudia the ones of the map and the menus (T29). The assignment would like the characters to be animated, and no task had it.
 - **Merging:** whoever reviews a PR approves it and merges it. Before, whoever opened it did.
+- **When the intro is shown** (task T35): before the first match, once each time the game is opened. Nothing is saved on the computer, so whoever opens the game always gets to know the story, and *Skip* closes it with one click. In the editor, it appears on every Play.
+- **One box for the whole story** (task T35): the intro, the closing lines and the pirate's arrival use `DialogueView`, at the bottom of the screen. Its buttons only appear in the intro. The other dialogues go away by themselves, so the box never gets in the way of the mouse during a match.
+- **Closing line** (task T35): `GameOverState` asks `StoryDirector` for it, as `IntroState` does with the intro. In the first design, `StoryDirector` listened to `OnMatchEnded`, but then it and `GameManager` would know each other.
+- **Pirate's arrival** (task T35): its dialogue goes in the second PR of T21, with `PirateSpawner`, because until then nothing can announce the pirate.
+- **New sentence in the intro** (task T35): Bruno also says "Keep them off the rocks and away from each other". Until now, the player only found out how a ship sinks after losing one. His longest line is now two, so none of them takes more than two rows.
 
 ## 2026-12-31
 
