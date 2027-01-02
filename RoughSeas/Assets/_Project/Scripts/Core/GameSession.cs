@@ -5,7 +5,7 @@ using UnityEngine.SceneManagement;
 namespace RoughSeas.Core
 {
     /// <summary>
-    /// What must not be lost when the scene changes: the difficulty chosen in the menu.
+    /// What must not be lost when the scene changes: the difficulty chosen in the menu and whether the intro has been shown.
     /// It is the only Singleton of the game, and it is a plain class because it needs nothing from any scene.
     /// </summary>
     public class GameSession
@@ -15,6 +15,7 @@ namespace RoughSeas.Core
         private static GameSession instance;
 
         public Difficulty Difficulty { get; private set; } = Difficulty.Easy;
+        public bool IntroShown { get; private set; }
 
         private GameSession()
         {
@@ -37,6 +38,11 @@ namespace RoughSeas.Core
         {
             Difficulty = difficulty;
             SceneManager.LoadScene(GameScene);
+        }
+
+        public void MarkIntroShown()
+        {
+            IntroShown = true;
         }
 
         // The editor keeps static fields from one Play to the next, and each Play has to start like a new game.
