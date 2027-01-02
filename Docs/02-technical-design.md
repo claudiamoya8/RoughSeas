@@ -127,7 +127,7 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `GameManager` | Runs the match with the State pattern. `ChangeState(...)` changes state, `TogglePause()` pauses or resumes, `Replay()` reloads the scene and `GoToMainMenu()` goes back to the menu. It raises `OnPaused`, `OnResumed` and `OnMatchEnded(MatchResult result)`. |
+| `GameManager` | Runs the match with the State pattern. `ChangeState(...)` changes state, `StartPlaying()` starts the match when the intro ends, `TogglePause()` pauses or resumes, `Replay()` reloads the scene and `GoToMainMenu()` goes back to the menu. It raises `OnPaused`, `OnResumed` and `OnMatchEnded(MatchResult result)`. |
 | `GameState` | Abstract class for the match states: `IntroState`, `PlayingState`, `PausedState` and `GameOverState`. |
 | `MatchStats` | The scoreboard: it counts deliveries, sinkings and time by listening to events. It raises `OnChanged`, `OnVictory` and `OnDefeat`. |
 | `MatchResult` | Struct with the result: whether the match was won, deliveries, sinkings, time and score. |
@@ -139,11 +139,11 @@ Downwards: method calls.   Upwards: events.
 | `MatchConfig` | ScriptableObject with the match numbers: target, sinking limit, score and number of high scores. |
 | `DialogueLine` | Serializable struct with one line of the story: who speaks and what they say. |
 | `Dialogue` | ScriptableObject with a list of `DialogueLine` and the seconds each line stays before moving on by itself (0 means it waits for a click). |
-| `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro, `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. |
+| `StoryDirector` | Decides which dialogue is shown: the intro, the pirate's arrival, or the closing line for victory or defeat. `PlayIntro()` starts the intro and `PlayEnding(bool won)` the closing line, `Next()` moves to the next line and `Skip()` closes the dialogue. It raises `OnDialogueStarted`, `OnLineChanged` and `OnDialogueFinished`. It knows neither `GameManager` nor the screen. |
 
 ### UI
 
-`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `MainMenuView` is in the `MainMenuUI` prefab and only calls `GameSession`. `HudView`, `PauseMenuView` and `EndScreenView` are together in the `MatchUI` prefab: each scene gives them its `GameManager` and, to `HudView`, also its `MatchStats`. `DialogueView` shows who speaks and the current line, and its Next and Skip buttons call `StoryDirector`. Every button with text is a copy of the `TextButton` prefab or of its yellow variant, `TextButton_Main`, so the look of all of them changes in one place.
+`MainMenuView`, `HudView`, `PauseMenuView`, `EndScreenView`, `HighScoresView` and `DialogueView`, built with uGUI (Canvas) and TextMeshPro. They only show data and forward button presses to `Core`: no game logic. `MainMenuView` is in the `MainMenuUI` prefab and only calls `GameSession`. The ones of the match, `HudView`, `PauseMenuView`, `EndScreenView` and `DialogueView`, are together in the `MatchUI` prefab. Each scene gives its `GameManager` to the first three, its `MatchStats` to `HudView` and its `StoryDirector` to `DialogueView`. `DialogueView` shows who speaks and the current line. If the dialogue waits for a click, it also shows the Next and Skip buttons, which call `StoryDirector`. If it does not, there is nothing to click, so the mouse stays free for the match. Every button with text is a copy of the `TextButton` prefab or of its yellow variant, `TextButton_Main`, so the look of all of them changes in one place.
 
 ### Training
 
@@ -170,7 +170,7 @@ Lower modules notify higher ones with C# events (`event Action<…>`), as in uni
 | `MatchStats` | `OnChanged(MatchStats stats)` | `HudView` | Update the scoreboard |
 | `MatchStats` | `OnVictory`, `OnDefeat` | `GameManager` | Switch to `GameOverState` |
 | `GameManager` | `OnPaused`, `OnResumed` | `PauseMenuView` | Show or hide the pause screen |
-| `GameManager` | `OnMatchEnded(MatchResult result)` | `EndScreenView`, `StoryDirector` | Show victory or defeat, with its closing line |
+| `GameManager` | `OnMatchEnded(MatchResult result)` | `EndScreenView` | Show victory or defeat |
 | `StoryDirector` | `OnDialogueStarted(Dialogue dialogue)` | `DialogueView` | Show the dialogue panel |
 | `StoryDirector` | `OnLineChanged(DialogueLine line)` | `DialogueView` | Show who speaks and what they say |
 | `StoryDirector` | `OnDialogueFinished` | `IntroState`, `DialogueView` | Start the match after the intro and hide the panel |
@@ -249,7 +249,7 @@ We follow the structure of the dinosaur example from class: an abstract state cl
 | `IntroState` | `Time.timeScale = 0` and asks `StoryDirector` to play the intro | Notes in `GameSession` that the intro has been shown | `PlayingState` when the intro ends or is skipped |
 | `PlayingState` | `Time.timeScale = 1`. The first time, starts `SpawnScheduler` and `PirateSpawner`. | — | `PausedState` with Esc or the pause button; `GameOverState` on victory or defeat |
 | `PausedState` | `Time.timeScale = 0` and raises `OnPaused` | `Time.timeScale = 1` and raises `OnResumed` | `PlayingState` with Esc or the button |
-| `GameOverState` | `Time.timeScale = 0`, stops ship spawning and the pirate, calculates the score, saves the high score and raises `OnMatchEnded` | — | Play again reloads the scene; Menu loads `MainMenu` |
+| `GameOverState` | `Time.timeScale = 0`, stops ship spawning and the pirate, calculates the score, saves the high score, raises `OnMatchEnded` and asks `StoryDirector` for the closing line | — | Play again reloads the scene; Menu loads `MainMenu` |
 
 The match starts in `IntroState`, or directly in `PlayingState` if the intro has already been shown.
 
@@ -307,7 +307,7 @@ public abstract class PirateState
 
 ## 6. A match, step by step
 
-Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats` and `GameManager`), `RouteDrawer`, `MatchUI` and the event system. The `MainMenu` scene repeats that map, water, camera and light, so only the menu disappears when a match starts. On top it has `MainMenuUI` and its own event system.
+Besides the map, the water, the camera and the light, the `Game` scene has `Spawning` (`ShipFactory` and `SpawnScheduler`), `Match` (`MatchStats`, `GameManager` and `StoryDirector`), `RouteDrawer`, `MatchUI` and the event system. The `MainMenu` scene repeats that map, water, camera and light, so only the menu disappears when a match starts. On top it has `MainMenuUI` and its own event system.
 
 1. In `MainMenu` you choose the difficulty. `GameSession.StartMatch(difficulty)` stores it and loads the `Game` scene.
 2. `GameManager` enters `IntroState`, which stops time while `StoryDirector` plays the intro. When it ends or the player skips it, `GameManager` switches to `PlayingState`, which starts `SpawnScheduler` and `PirateSpawner`. If the intro has already been shown, the match goes straight to `PlayingState`.
@@ -315,7 +315,7 @@ Besides the map, the water, the camera and the light, the `Game` scene has `Spaw
 4. The player draws a route: `RouteDrawer` creates a `Route` and gives it to the ship with `SetRoute`.
 5. The ship enters its port: `Dock()` raises `OnDelivered`. `MatchStats` counts the delivery and notifies the HUD with `OnChanged`, and the factory returns the ship to the pool.
 6. At 30 s, `PirateSpawner` creates the pirate from the prefab for the chosen difficulty and raises `OnPirateSpawned`, and `StoryDirector` shows Bruno's warning without stopping the match. Every step, the pirate asks its brain what to do.
-7. With 20 deliveries or 3 sinkings, `MatchStats` raises `OnVictory` or `OnDefeat`. `GameManager` switches to `GameOverState`, which raises `OnMatchEnded`: `EndScreenView` shows the result and `StoryDirector` plays the closing line.
+7. With 20 deliveries or 3 sinkings, `MatchStats` raises `OnVictory` or `OnDefeat`. `GameManager` switches to `GameOverState`, which raises `OnMatchEnded`, so that `EndScreenView` shows the result, and asks `StoryDirector` for the closing line.
 8. Play again reloads the `Game` scene (with `Time.timeScale` back at 1). Menu loads `MainMenu`.
 
 ## 7. The pirate AI

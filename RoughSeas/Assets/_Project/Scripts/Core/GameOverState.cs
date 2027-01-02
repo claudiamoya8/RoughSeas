@@ -16,6 +16,7 @@ namespace RoughSeas.Core
             Time.timeScale = 0f;
             game.StopSpawners();
             game.FinishMatch(game.Stats.BuildResult(won));
+            game.Story.PlayEnding(won);
         }
     }
 }

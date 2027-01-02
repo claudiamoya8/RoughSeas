@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 namespace RoughSeas.Core
 {
     /// <summary>
-    /// Runs the match. It is always in one state: playing, paused or game over.
+    /// Runs the match. It is always in one state: intro, playing, paused or game over.
     /// </summary>
     public class GameManager : MonoBehaviour
     {
@@ -15,13 +15,16 @@ namespace RoughSeas.Core
 
         [SerializeField] private MatchStats stats;
         [SerializeField] private SpawnScheduler scheduler;
+        [SerializeField] private StoryDirector story;
         [SerializeField] private InputActionReference pauseAction;
 
+        private GameState introState;
         private GameState playingState;
         private GameState pausedState;
         private GameState currentState;
 
         public MatchStats Stats => stats;
+        public StoryDirector Story => story;
 
         public event Action OnPaused;
         public event Action OnResumed;
@@ -29,6 +32,7 @@ namespace RoughSeas.Core
 
         private void Awake()
         {
+            introState = new IntroState(this);
             playingState = new PlayingState(this);
             pausedState = new PausedState(this);
         }
@@ -51,7 +55,7 @@ namespace RoughSeas.Core
 
         private void Start()
         {
-            ChangeState(playingState);
+            ChangeState(GameSession.GetInstance().IntroShown ? playingState : introState);
         }
 
         private void Update()
@@ -71,8 +75,13 @@ namespace RoughSeas.Core
             currentState.OnStateEnter();
         }
 
+        public void StartPlaying()
+        {
+            ChangeState(playingState);
+        }
+
         /// <summary>
-        /// Pauses the match or resumes it. Once the match is over, it does nothing.
+        /// Pauses the match or resumes it. Before it starts and once it is over, it does nothing.
         /// </summary>
         public void TogglePause()
         {
