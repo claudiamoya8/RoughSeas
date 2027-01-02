@@ -23,6 +23,9 @@ Log of what we decide, with dates. Whoever implements a decision logs it here in
 - **Pirate ship** (task T18): its top speed is 1.8, so it catches the slow and the normal merchant ships, but not the fast ones. At full speed it needs almost twice as much room to turn as any merchant ship, so that a ship can escape by changing course at the last moment. It never stops: its slowest speed is 0.5.
 - **Bounce** (task T18): an obstacle pushes the pirate away for half a second, and during that time it does not obey its brain. It is pushed towards the way out, not simply backwards, because its stern can also hit something while it turns. `Ship` has a new method for this, `GetDrift()`, which is not in the class diagram.
 - **Look of the pirate** (task T18): for now it is the sailing boat of the *Watercraft Kit*, larger and painted black. T28 keeps its final model.
+- **Cannonballs** (task T19): rocks, islands, piers and the reef stop them, so a ship can hide behind a rock. The cannon does not look at what is in between, so firing at a hidden ship wastes the shot. They fly 0.2 units above the water, because the coasts and the reef are low.
+- **Cannonballs that hit nothing** (task T19) fall into the sea after a second, 6 units away. That is enough to reach a fast ship that sails away from the pirate, and they do not cross the whole map and sink a ship that was far from the cannon.
+- **Aiming** (task T19): the cannon moves its target forward by the time the cannonball needs to reach the place where the target is now. In our tests, that hits every ship that keeps its course. If the ship starts to turn at the moment of the shot, only the fast ones can dodge it: about half of the shots from 3 units away, and none from less than 2. These numbers will be tuned in T20, with the pirate playing on its own.
 
 ## 2026-12-30
 

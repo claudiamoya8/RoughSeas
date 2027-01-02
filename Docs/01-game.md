@@ -136,8 +136,8 @@ The pirate never sinks. If it hits a rock, a coast or the reef, it slows down an
 - A black ship that enters the map 30 s into the match, from a fixed point on the edge.
 - It moves freely: it does not follow routes, the player does not control it and it cannot be sunk.
 - **Cannon:** it only fires when a merchant ship is very close, at most 3 units away. It aims on its own at the nearest merchant ship within that range, predicting where it will be if it keeps going straight. Reloading takes 3 s.
-- **Cannonballs:** they travel in a straight line and take time to arrive. If the ship changes course, they can miss.
-- **How the player defends:** only by redrawing routes, to keep ships away from the pirate or change their course at the last moment.
+- **Cannonballs:** they travel in a straight line and take time to arrive, so a fast ship that turns in time can dodge them. Rocks, islands and the reef stop them: a ship behind a rock is safe. One that hits nothing falls into the sea after a second.
+- **How the player defends:** only by redrawing routes, to keep ships away from the pirate, hide them behind a rock or change their course at the last moment.
 
 ### The pirate AI
 
@@ -188,6 +188,7 @@ All numbers are **starting values** that we will tune by playing. They are not w
 | Merchant ship speed | slow 1, normal 1.5, fast 2.2 | one `ShipType` per type |
 | Pirate ship speed | from 0.5 to 1.8, gaining or losing 1 per second; it never stops | `PirateConfig` |
 | Pirate cannon | range 3, reload 3 s, cannonball at 6 units/s | `PirateConfig` |
+| Cannonball that hits nothing | falls into the sea after 1 s, 6 units away | `Cannonball` prefab |
 
 ## Visual style
 
@@ -195,7 +196,7 @@ Simple models and flat colours, so that the ships, their routes and the colour o
 
 - **Existing models:** the merchant ships, the rocks and part of the ports (piers, containers, buoys and rowing boats) come from Kenney's *Watercraft Kit*.
 - **Made for the game:** the kit has no islands, so the beaches, hills, houses, trees, lighthouses, sandbanks and corals are simple shapes of our own. The water has its own shader and the explosions use Unity's particles.
-- **Still to come:** the cannonballs, the sky, the UI, the sound and the final look of the pirate, which for now is the kit's sailing boat painted black. We will look for existing, free assets first; for the pirate, one option is Kenney's *Pirate Kit*.
+- **Still to come:** the sky, the UI, the sound and the final look of the pirate and its cannonballs, which for now are the kit's sailing boat painted black and plain black spheres. We will look for existing, free assets first; for the pirate, one option is Kenney's *Pirate Kit*.
 - **Licence:** Kenney's packs are CC0: they can be used without restrictions. The repository is public, so we only use assets whose licence allows them to be redistributed; that rules out Unity Asset Store assets.
 - **Animations:** simple ones, such as ships rocking, sinking or firing. Done in code or with the ones that come with the assets.
 

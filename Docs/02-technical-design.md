@@ -99,13 +99,13 @@ Downwards: method calls.   Upwards: events.
 
 | Class | What it is |
 |---|---|
-| `PirateShip : Ship` | The pirate ship. Every step it asks its `IPirateController` for a `PirateAction` and applies it. It sinks the merchant ships it touches. It does not sink: an obstacle slows it down and pushes it away and, while it bounces, it does not obey its brain. It raises `OnRammedShip` and `OnHitObstacle`. Without a brain, it does not move. |
+| `PirateShip : Ship` | The pirate ship. Every step it asks its `IPirateController` for a `PirateAction` and applies it: it turns, changes speed and fires its `Cannon`. It sinks the merchant ships it touches. It does not sink: an obstacle slows it down and pushes it away and, while it bounces, it cannot steer. It raises `OnRammedShip` and `OnHitObstacle`. Without a brain, it does not move. |
 | `IPirateController` | Interface of the pirate's "brain": `PirateAction DecideAction(PirateShip ship)`. |
 | `PirateAction` | Struct with one step's decision: `Turn` (`TurnInput.Left`, `Straight`, `Right`), `Throttle` (`ThrottleInput.SlowDown`, `Keep`, `SpeedUp`) and `Fire` (`bool`). |
 | `Cannon` | The cannon. `IsLoaded` says whether it is loaded. `TryFire()` looks for the nearest merchant ship in range, predicts where it will be and fires a cannonball from the pool. It raises `OnShotResolved(bool hit)` when the cannonball hits or is lost. |
-| `Cannonball : MonoBehaviour, IPoolable` | The cannonball: it travels in a straight line and, if it touches a merchant ship, sinks it. |
-| `PirateConfig` | ScriptableObject with the pirate's numbers: speeds, acceleration, turn rate and bounce. The cannon (T19) and the state machine (T20) add theirs: range, reload time, cannonball speed and detection radius. |
-| `KeyboardPirateController : MonoBehaviour, IPirateController` | A brain for testing the pirate by hand, with the arrow keys. Only `Sandbox_Rodrigo` uses it, until the state machine replaces it in T20. |
+| `Cannonball : MonoBehaviour, IPoolable` | The cannonball: it travels in a straight line and, if it touches a merchant ship, sinks it. A `Hazard` stops it, and if it hits nothing it falls into the sea after a second. In all three cases it deactivates itself and then raises `OnResolved`, only once. |
+| `PirateConfig` | ScriptableObject with the pirate's numbers: speeds, acceleration, turn rate and bounce, and the range, reload time and cannonball speed of its cannon. The state machine (T20) adds the detection radius. |
+| `KeyboardPirateController : MonoBehaviour, IPirateController` | A brain for testing the pirate by hand, with the arrow keys and the space bar. Only `Sandbox_Rodrigo` uses it, until the state machine replaces it in T20. |
 | `StateMachinePirateController : MonoBehaviour, IPirateController` | The state-machine brain (State pattern). States: `PatrolState`, `ChaseState` and `AttackState`, which inherit from `PirateState`. |
 
 ### AI
@@ -369,7 +369,7 @@ They are in `Assets/_Project/Data/`.
 | `MatchConfig` | `MatchConfig` | Target (20) and sinking limit (3), score and number of high scores |
 | `SpawnConfig` | `SpawnConfig` | Spawn rate, pirate arrival and the pirate prefab for each difficulty |
 | `ShipType_Slow`, `ShipType_Normal`, `ShipType_Fast` | `ShipType` | Name, speed, turn rate, size and model |
-| `PirateConfig` | `PirateConfig` | Speeds, acceleration, turn rate and bounce; later, cannon range and reload time, cannonball speed and detection radius |
+| `PirateConfig` | `PirateConfig` | Speeds, acceleration, turn rate, bounce, cannon range, reload time and cannonball speed; later, detection radius |
 | `Dialogue_Intro`, `Dialogue_PirateArrival`, `Dialogue_Victory`, `Dialogue_Defeat` | `Dialogue` | The lines of each conversation and how long they stay |
 | `IslandPalette_*` | `IslandPalette` | The material for each island colour. There is one asset for each kind of thing we paint, such as `IslandPalette_Islands` |
 
@@ -399,7 +399,7 @@ RoughSeas/Assets/
 ## 10. Technical decisions
 
 - **Physics:**
-  - ships have a kinematic `Rigidbody` and *trigger* colliders;
+  - ships and cannonballs have a kinematic `Rigidbody` and *trigger* colliders;
   - they move in `FixedUpdate` on the XZ plane;
   - collisions are detected with `OnTriggerEnter`;
   - every ship, the pirate included, is in the `Ships` physics layer (number 6), so ports and the mouse only look for ships;
