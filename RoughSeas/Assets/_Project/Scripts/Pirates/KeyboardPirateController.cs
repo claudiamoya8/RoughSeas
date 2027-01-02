@@ -4,14 +4,14 @@ using UnityEngine.InputSystem;
 namespace RoughSeas.Pirates
 {
     /// <summary>
-    /// A brain for testing the pirate by hand, with the arrow keys. The state machine will replace it.
+    /// A brain for testing the pirate by hand, with the arrow keys and the space bar. The state machine will replace it.
     /// </summary>
     [RequireComponent(typeof(PirateShip))]
     public class KeyboardPirateController : MonoBehaviour, IPirateController
     {
         public PirateAction DecideAction(PirateShip ship)
         {
-            return new PirateAction(ReadTurn(), ReadThrottle(), false);
+            return new PirateAction(ReadTurn(), ReadThrottle(), IsPressed(Key.Space));
         }
 
         private void Awake()

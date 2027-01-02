@@ -18,3 +18,6 @@ MonoBehaviour:
   turnRate: 90
   bounceSpeed: 2.5
   bounceTime: 0.5
+  cannonRange: 3
+  reloadTime: 3
+  ballSpeed: 6

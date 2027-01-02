@@ -24,11 +24,22 @@ namespace RoughSeas.Pirates
         [Min(0.1f)]
         [SerializeField] private float bounceTime = 0.5f;
 
+        [Header("Cannon")]
+        [Tooltip("It only fires at merchant ships closer than this.")]
+        [SerializeField] private float cannonRange = 3f;
+        [Tooltip("Seconds between shots.")]
+        [SerializeField] private float reloadTime = 3f;
+        [Min(0.1f)]
+        [SerializeField] private float ballSpeed = 6f;
+
         public float MinSpeed => minSpeed;
         public float MaxSpeed => maxSpeed;
         public float Acceleration => acceleration;
         public float TurnRate => turnRate;
         public float BounceSpeed => bounceSpeed;
         public float BounceTime => bounceTime;
+        public float CannonRange => cannonRange;
+        public float ReloadTime => reloadTime;
+        public float BallSpeed => ballSpeed;
     }
 }
