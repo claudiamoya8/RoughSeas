@@ -133,7 +133,7 @@ The pirate never sinks. If it hits a rock, a coast or the reef, it slows down an
 
 ### The pirate ship
 
-- A black ship that enters the map 30 s into the match, from a fixed point on the edge.
+- A black ship that enters the map 30 s into the match, always from the top right corner. If there is a ship nearby, it waits until it moves away, so nobody sinks without a chance to escape.
 - It moves freely: it does not follow routes, the player does not control it and it cannot be sunk.
 - **Cannon:** it only fires when a merchant ship is very close, at most 3 units away. It aims on its own at the nearest merchant ship within that range, predicting where it will be if it keeps going straight. Reloading takes 3 s.
 - **Cannonballs:** they travel in a straight line and take time to arrive, so a fast ship that turns in time can dodge them. Rocks, islands and the reef stop them: a ship behind a rock is safe. One that hits nothing falls into the sea after a second.
@@ -181,7 +181,7 @@ All numbers are **starting values** that we will tune by playing. They are not w
 | Ships sunk to lose | 3 | `MatchConfig` |
 | First ship | 3 s after the match starts | `SpawnConfig` |
 | Spawn interval | starts at 8 s, drops 1 s every 30 s, minimum 3 s | `SpawnConfig` |
-| Pirate arrival | at 30 s | `SpawnConfig` |
+| Pirate arrival | at 30 s, if there is no ship closer than 4 units | `SpawnConfig` |
 | Collision warning | 1.5 s before | `MerchantShip` prefab |
 | Score | 100 per delivery; bonus of 5 per second under 360 s | `MatchConfig` |
 | High scores kept | 5 | `MatchConfig` |

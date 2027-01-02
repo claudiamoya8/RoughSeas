@@ -2,6 +2,12 @@
 
 Log of what we decide, with dates. Whoever implements a decision logs it here in their PR. Newest first; if a decision changes an earlier one, the newest wins.
 
+## 2027-01-02
+
+- **Where the pirate appears** (task T21): always in the top right corner, heading west. We measured 180 points along the edge. In this one there is almost never a ship nearby after 30 s, the pirate has the whole width of the map ahead and no island hides it. It is also the horizon that Bruno talks about.
+- **The pirate waits for its place to be clear** (task T21): if there is a ship closer than 4 units, it does not appear until it moves away. That is a little more than the range of its cannon, so the player always sees it before it can sink anything.
+- **One pirate for each difficulty** (task T21): `SpawnConfig` has two fields, `easyPirate` and `hardPirate`, instead of a list, so the inspector says which one is which. Until T20 creates `PirateShip_Easy` and `PirateShip_Hard`, both are `PirateShip`, which has no brain and stays where it appears.
+
 ## 2027-01-01
 
 - **T21 in two parts:** the main menu and `GameSession` go first, because they only need the match. `PirateSpawner` goes in a second PR, once the pirate exists (T18). Until then, Easy and Hard play the same.
